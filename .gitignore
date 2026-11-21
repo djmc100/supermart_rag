@@ -1,0 +1,26 @@
+# Secretos y entornos
+.env
+.venv/
+.sistema_informacion/
+venv/
+
+# Herramientas de asistencia (no se suben, según CLAUDE.md)
+CLAUDE.md
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Modelos y archivos pesados
+*.gguf
+*.bin
+*.safetensors
+models/
+.cache/
+
+# Temporales del sistema/editor
+.DS_Store
+*.swp
+*~
