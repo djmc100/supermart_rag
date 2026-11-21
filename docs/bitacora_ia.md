@@ -27,3 +27,10 @@ Esta bitácora tiene dos partes:
 - Resultado: `src/config.py` (parámetros por defecto, lectura de `.env`), `src/texto.py`, `requirements.txt` (sin versiones fijadas: no se pudo hacer `pip freeze` sin el entorno real), `.env.example`, `src/verificar_entorno.py` (muestra versiones y firmas reales de las APIs de RAGAS/Extractous/LangChain, estado de Ollama y de las bases).
 - Validación: PENDIENTE (correr `python src/verificar_entorno.py` en la laptop y corregir lo que falte; luego `pip freeze > requirements.lock.txt` y fijar versiones).
 - Cambios posteriores: –
+
+### 2026-11-21 – Fase 1: consultas SQL estructuradas y evidencia del ETL
+- Petición: escribir las consultas SQL útiles para las preguntas estructuradas (ventas por región, producto, tienda, clientes, etc.) y los scripts para contar filas por tabla como evidencia, sin que el LLM de 1B genere SQL.
+- Resultado: `sql/consultas_estructuradas.sql` (15 consultas predefinidas con metadatos: palabras que las activan, parámetros, db), `src/consultas.py` (parser del catálogo, ejecución y formato del resultado), `sql/conteo_filas_dw.sql` y `sql/conteo_filas_dv.sql`, y pruebas `tests/test_consultas_sqlite.py`. Para poder probar las consultas sin PostgreSQL, `tests/helpers_sqlite.py` replica en SQLite la limpieza de PDI sobre los datos de `pentaho/datos/`.
+- Hallazgos durante la tarea: (1) con la lógica de PDI se cargan 474 hechos (500 − 26 rechazados por cantidad ≤ 0), lo que coincide con los 26 registros de `pentaho/rechazados/`; (2) las tiendas del Excel son 8 (3 Occidente, 3 Centro, 2 Oriente), no las 12 del enunciado del caso; (3) el redondeo de PDI (`Math.round` de JavaScript) difiere en céntimos del de Python/pandas, por eso los valores de referencia se calcularon imitando el de JavaScript.
+- Validación: PENDIENTE (el equipo ejecuta `psql -d supermart_dw -f sql/conteo_filas_dw.sql` y las consultas en el DW real y comprueba que los resultados coinciden con los de las pruebas; las pruebas con SQLite solo validan sintaxis y lógica, no el contenido real de PostgreSQL).
+- Cambios posteriores: –
