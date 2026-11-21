@@ -50,7 +50,7 @@ ORDER BY importe_neto DESC;
 
 -- name: ventas_por_tienda
 -- db: dw
--- palabras: ventas, vendio, importe, ingresos, tienda, tiendas, sucursal, por tienda
+-- palabras: ventas, vendio, importe, ingresos, tienda, tiendas, sucursal, por tienda, ciudad
 -- parametros: region, tienda
 -- descripcion: Importe neto de ventas por tienda (con su ciudad y región).
 SELECT t.nombre_tienda,
