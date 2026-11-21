@@ -1,0 +1,12 @@
+# Dependencias DIRECTAS del pipeline (sin versión fijada todavía).
+# Tras instalar en el entorno real, congelar lo que quedó instalado:
+#     pip freeze > requirements.lock.txt
+# y sustituir este archivo por esas versiones (pendiente: ver docs/bitacora_ia.md).
+extractous
+sentence-transformers
+psycopg[binary]
+pgvector
+langchain
+langchain-ollama
+ragas
+openai
