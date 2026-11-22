@@ -1,0 +1,37 @@
+{
+  "descripcion": "Preguntas sin respuesta en los datos: el sistema debe contestar exactamente el mensaje de 'sin información'. No entran en RAGAS: se mide la tasa de aciertos.",
+  "preguntas": [
+    {
+      "id": "O1",
+      "tipo": "sin_respuesta",
+      "pregunta": "¿Cuál es la capital de Francia?",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "comentario": "Fuera de dominio."
+    },
+    {
+      "id": "O2",
+      "tipo": "sin_respuesta",
+      "pregunta": "¿Cuántos empleados trabajan en SuperMart?",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "comentario": "Fuera de dominio."
+    },
+    {
+      "id": "O3",
+      "tipo": "sin_respuesta",
+      "pregunta": "¿Qué porcentaje máximo de descuento permite la Política de Descuentos y Promociones?",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "comentario": "Los documentos de políticas no fijan ningún porcentaje: es la prueba de si Llama 1B inventa un valor aunque el contexto sea relevante."
+    },
+    {
+      "id": "O4",
+      "tipo": "sin_respuesta",
+      "pregunta": "¿Cuál será el precio de la acción de SuperMart mañana?",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "comentario": "Fuera de dominio."
+    }
+  ]
+}

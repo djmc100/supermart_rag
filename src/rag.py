@@ -102,6 +102,7 @@ class Sistema:
         self.vec = config.conectar(config.BD_VEC)
         self.entidades = enrutador.cargar_entidades(self.dw)
         self.dw.commit()
+        recuperacion.cargar_modelo()         # se carga ya: así el tiempo de la 1ª pregunta no lo incluye
 
     def cerrar(self):
         for c in (self.dw, self.dv, self.vec):

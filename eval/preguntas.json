@@ -1,0 +1,307 @@
+{
+  "descripcion": "Dataset de evaluación RAG SuperMart: 5 estructuradas, 5 documentales y 5 mixtas.",
+  "nota": "Las referencias se redactaron a partir de los datos fuente (replicando la limpieza de PDI) y de los textos de los documentos. 'verificada_por_equipo' debe pasar a true SOLO cuando el equipo las compruebe (python src/evaluacion.py verificar-referencias contra su DW real y lectura de los documentos).",
+  "preguntas": [
+    {
+      "id": "E1",
+      "tipo": "estructurada",
+      "pregunta": "¿Cuáles son las ventas netas totales por región?",
+      "referencia": "Las ventas netas por región son: Centro 210865.43, Occidente 190879.62 y Oriente 134720.12.",
+      "fuentes_esperadas": [
+        "consulta:ventas_por_region"
+      ],
+      "verificacion": {
+        "consulta": "ventas_por_region",
+        "parametros": {},
+        "valores": [
+          210865.43,
+          190879.62,
+          134720.12
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "E2",
+      "tipo": "estructurada",
+      "pregunta": "¿Qué categoría de producto tiene el mayor importe neto de ventas?",
+      "referencia": "La categoría con mayor importe neto de ventas es Limpieza, con 127901.42.",
+      "fuentes_esperadas": [
+        "consulta:ventas_por_categoria"
+      ],
+      "verificacion": {
+        "consulta": "ventas_por_categoria",
+        "parametros": {},
+        "valores": [
+          127901.42
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "E3",
+      "tipo": "estructurada",
+      "pregunta": "¿Qué tienda generó más ventas netas y en qué ciudad está?",
+      "referencia": "La tienda que generó más ventas netas es Agua y Jabón Santa Clara, en Santa Clara (región Centro), con 84914.96.",
+      "fuentes_esperadas": [
+        "consulta:ventas_por_tienda"
+      ],
+      "verificacion": {
+        "consulta": "ventas_por_tienda",
+        "parametros": {},
+        "valores": [
+          84914.96
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "E4",
+      "tipo": "estructurada",
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?",
+      "referencia": "El monto total de descuentos aplicados es 93771.83, que representa el 14.88 % del importe bruto (630237.00).",
+      "fuentes_esperadas": [
+        "consulta:descuentos_total"
+      ],
+      "verificacion": {
+        "consulta": "descuentos_total",
+        "parametros": {},
+        "valores": [
+          93771.83,
+          14.88,
+          630237.0
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "E5",
+      "tipo": "estructurada",
+      "pregunta": "¿Cuántos productos hay en cada categoría?",
+      "referencia": "Hay 150 productos: Limpieza 34, Hogar 30, Juguete 23, Electrónico 22, Lácteo 22, Alimento 19.",
+      "fuentes_esperadas": [
+        "consulta:productos_por_categoria"
+      ],
+      "verificacion": {
+        "consulta": "productos_por_categoria",
+        "parametros": {},
+        "valores": [
+          34,
+          30,
+          23,
+          22,
+          22,
+          19
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "D1",
+      "tipo": "documental",
+      "pregunta": "¿Cuál es el plazo máximo de reposición de unidades defectuosas en el contrato con Gourmet & Granos?",
+      "referencia": "El plazo máximo de reposición de unidades defectuosas es de 10 días hábiles.",
+      "fuentes_esperadas": [
+        "Contrato_Proveedor_7_Gourmet__Granos.pdf"
+      ],
+      "verificacion": {
+        "documento": "Contrato_Proveedor_7_Gourmet__Granos.pdf",
+        "frases": [
+          "Gourmet & Granos",
+          "repondrá unidades defectuosas en un plazo máximo de 10 días hábiles"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "D2",
+      "tipo": "documental",
+      "pregunta": "¿Qué establece la cláusula tercera sobre precios y facturación en el contrato con Mundo Toy Express?",
+      "referencia": "La cláusula tercera (precios y facturación) establece que los precios base contratados se mantendrán fijos durante la vigencia del contrato.",
+      "fuentes_esperadas": [
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf"
+      ],
+      "verificacion": {
+        "documento": "Contrato_Proveedor_22_Mundo_Toy_Express.pdf",
+        "frases": [
+          "CLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN",
+          "Los precios base contratados se mantendrán fijos durante la vigencia del contrato"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "D3",
+      "tipo": "documental",
+      "pregunta": "¿Qué sanciones prevé la Política de Devolución de Dinero ante su incumplimiento?",
+      "referencia": "El incumplimiento de las políticas será motivo de sanciones disciplinarias o rescisión de contratos comerciales.",
+      "fuentes_esperadas": [
+        "politica_interna_006.pdf"
+      ],
+      "verificacion": {
+        "documento": "politica_interna_006.pdf",
+        "frases": [
+          "Política de Devolución de Dinero",
+          "sanciones disciplinarias o rescisión de contratos comerciales"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "D4",
+      "tipo": "documental",
+      "pregunta": "¿Cuál es el código interno y la fecha de aprobación del manual de Procedimiento de Cadena de Frío?",
+      "referencia": "El código interno es MP-SUP-012 y la fecha de aprobación es 2023-01-15.",
+      "fuentes_esperadas": [
+        "manual_procedimiento_012.docx"
+      ],
+      "verificacion": {
+        "documento": "manual_procedimiento_012.docx",
+        "frases": [
+          "Procedimiento de Cadena de Frío",
+          "MP-SUP-012",
+          "2023-01-15"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "D5",
+      "tipo": "documental",
+      "pregunta": "¿Qué garantía ofrece la ficha técnica de Audífonos Bluetooth Model-4?",
+      "referencia": "Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días.",
+      "fuentes_esperadas": [
+        "Ficha_Tecnica_Producto_4.pdf"
+      ],
+      "verificacion": {
+        "documento": "Ficha_Tecnica_Producto_4.pdf",
+        "frases": [
+          "Audífonos Bluetooth Model-4",
+          "Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "M1",
+      "tipo": "mixta",
+      "pregunta": "¿Cuántos productos suministra Molinos del Sur y cuál es el plazo de reposición de unidades defectuosas según su contrato?",
+      "referencia": "Molinos del Sur suministra 4 productos y, según su contrato, repone las unidades defectuosas en un plazo máximo de 10 días hábiles.",
+      "fuentes_esperadas": [
+        "consulta:productos_por_proveedor",
+        "Contrato_Proveedor_8_Molinos_del_Sur.pdf"
+      ],
+      "verificacion": {
+        "consulta": "productos_por_proveedor",
+        "parametros": {
+          "proveedor": "Molinos del Sur"
+        },
+        "valores": [
+          4
+        ],
+        "documento": "Contrato_Proveedor_8_Molinos_del_Sur.pdf",
+        "frases": [
+          "Molinos del Sur",
+          "repondrá unidades defectuosas en un plazo máximo de 10 días hábiles"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "M2",
+      "tipo": "mixta",
+      "pregunta": "¿Cuál es el importe neto de ventas de la categoría Limpieza y qué condiciones de almacenamiento indican las fichas técnicas de esa categoría?",
+      "referencia": "El importe neto de ventas de la categoría Limpieza es 127901.42; las fichas técnicas indican conservar en ambiente seco, ventilado y protegido de la luz solar directa.",
+      "fuentes_esperadas": [
+        "consulta:ventas_por_categoria",
+        "Ficha_Tecnica_Producto_5.pdf"
+      ],
+      "verificacion": {
+        "consulta": "ventas_por_categoria",
+        "parametros": {
+          "categoria": "Limpieza"
+        },
+        "valores": [
+          127901.42
+        ],
+        "documento": "Ficha_Tecnica_Producto_5.pdf",
+        "frases": [
+          "Categoría: Limpieza",
+          "Conservar en ambiente seco, ventilado y protegido de la luz solar directa"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "M3",
+      "tipo": "mixta",
+      "pregunta": "¿Qué proveedor tiene más ventas netas y qué país de origen indica su contrato?",
+      "referencia": "El proveedor con más ventas netas es Detergentes Químicos S.A. (57868.41) y su contrato indica como país de origen Perú (el contrato escribe «Peru»).",
+      "fuentes_esperadas": [
+        "consulta:ventas_por_proveedor",
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf"
+      ],
+      "verificacion": {
+        "consulta": "ventas_por_proveedor",
+        "parametros": {},
+        "valores": [
+          57868.41
+        ],
+        "documento": "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf",
+        "frases": [
+          "PAÍS DE ORIGEN: Peru"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "M4",
+      "tipo": "mixta",
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué establece la Política de Descuentos y Promociones sobre su cumplimiento?",
+      "referencia": "El monto total de descuentos aplicados es 93771.83. Según la Política de Descuentos y Promociones, todos los empleados y socios comerciales deben adherirse a las directrices y el incumplimiento será motivo de sanciones disciplinarias o rescisión de contratos comerciales.",
+      "fuentes_esperadas": [
+        "consulta:descuentos_total",
+        "politica_interna_001.pdf"
+      ],
+      "verificacion": {
+        "consulta": "descuentos_total",
+        "parametros": {},
+        "valores": [
+          93771.83
+        ],
+        "documento": "politica_interna_001.pdf",
+        "frases": [
+          "Política de Descuentos y Promociones",
+          "deben adherirse a las directrices",
+          "sanciones disciplinarias o rescisión de contratos comerciales"
+        ]
+      },
+      "verificada_por_equipo": false
+    },
+    {
+      "id": "M5",
+      "tipo": "mixta",
+      "pregunta": "¿Cuántos productos suministra Quesería San Juan y qué establece la cláusula de jurisdicción de su contrato?",
+      "referencia": "Quesería San Juan suministra 7 productos. Su contrato establece que ambas partes se someten a la jurisdicción de los tribunales comerciales correspondientes (cláusula quinta).",
+      "fuentes_esperadas": [
+        "consulta:productos_por_proveedor",
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf"
+      ],
+      "verificacion": {
+        "consulta": "productos_por_proveedor",
+        "parametros": {
+          "proveedor": "Quesería San Juan"
+        },
+        "valores": [
+          7
+        ],
+        "documento": "Contrato_Proveedor_3_Quesería_San_Juan.pdf",
+        "frases": [
+          "CLÁUSULA QUINTA: JURISDICCIÓN",
+          "se someten a la jurisdicción de los tribunales comerciales correspondientes"
+        ]
+      },
+      "verificada_por_equipo": false
+    }
+  ]
+}
