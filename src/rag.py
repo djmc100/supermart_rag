@@ -100,6 +100,8 @@ class Sistema:
         self.dw = config.conectar(config.BD_DW)
         self.dv = None                       # se abre solo si hace falta
         self.vec = config.conectar(config.BD_VEC)
+        from pgvector.psycopg import register_vector
+        register_vector(self.vec)            # una vez por conexión (necesario para pasar/leer vectores)
         self.entidades = enrutador.cargar_entidades(self.dw)
         self.dw.commit()
         recuperacion.cargar_modelo()         # se carga ya: así el tiempo de la 1ª pregunta no lo incluye

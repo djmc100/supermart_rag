@@ -66,7 +66,11 @@ PROMPT_SISTEMA = (
 
 def conectar(bd):
     """Abre una conexión psycopg a la base `bd` (importa psycopg aquí para que los
-    módulos puros se puedan probar sin tenerlo instalado)."""
+    módulos puros se puedan probar sin tenerlo instalado).
+
+    autocommit=True a propósito: así no quedan transacciones implícitas abiertas (p. ej. tras
+    registrar pgvector) que se perderían al cerrar sin commit. Lo que debe ser atómico se
+    escribe explícitamente con `with conn.transaction():` (ver ingesta.py y recuperacion.py)."""
     import psycopg
     return psycopg.connect(host=PGHOST, port=PGPORT, user=PGUSER,
-                           password=PGPASSWORD, dbname=bd)
+                           password=PGPASSWORD, dbname=bd, autocommit=True)

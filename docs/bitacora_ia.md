@@ -63,3 +63,9 @@ están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta co
 - Resultado: `README.md`, `docs/manual_usuario.md`, `docs/guia_defensa.md`, `docs/evidencias_etl.md` (plantilla), `docs/analisis_llm.md` (**plantilla sin redactar a propósito**: el análisis de una página y el ejemplo de alucinación deben salir de resultados reales), `docs/bitacora_llm_asignado.md`, y `tests/test_rag_flujo.py` (flujo completo de `Sistema.responder` con BD y LLM simulados: umbral, mixtas, enriquecimiento de la búsqueda con el resultado SQL, citas, `--solo-recuperacion`). No se generó ninguna métrica, tiempo, resultado de RAGAS ni ejemplo de alucinación: no se ejecutó el LLM.
 - Validación: PENDIENTE (el equipo sigue el README en una máquina limpia —prueba de reproducibilidad por alguien que no lo montó— y corrige lo que falle; comprueba los comandos de PDI/`kitchen.sh` y las rutas con su instalación real).
 - Cambios posteriores: –
+
+### 2026-11-21 – Revisión de código de las partes que no se pudieron ejecutar
+- Petición: antes de entregar, releer el código que toca PostgreSQL/pgvector (no ejecutable en la sesión) buscando errores.
+- Resultado: se corrigió un fallo de diseño real en `config.conectar`: con la conexión por defecto de psycopg (sin autocommit), `register_vector` deja una transacción implícita abierta y la ingesta podía cerrar la conexión sin `commit`, perdiendo los chunks. Ahora las conexiones usan `autocommit=True` y lo atómico va en `with conn.transaction():` (borrar+insertar por documento; `SET LOCAL hnsw.ef_search`). Además `register_vector` se llama una vez por conexión (`Sistema.__init__`, `recuperacion.main`, `ingesta.main`) y no en cada búsqueda.
+- Validación: PENDIENTE (comprobar en la base real que tras `python src/ingesta.py` el conteo de `doc_chunks` persiste al abrir otra sesión de `psql` y que repetir la ingesta no cambia el número de filas).
+- Cambios posteriores: –

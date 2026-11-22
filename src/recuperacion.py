@@ -78,8 +78,8 @@ def buscar(conn, consulta, modo="hibrida", top_k=config.TOP_K, candidatos=config
     """Devuelve {'resultados': [...], 'sim_max': float|None}.
     sim_max es la mayor similitud coseno entre los candidatos vectoriales: sirve para decidir
     si hay información suficiente (umbral) sin gastar una llamada al LLM."""
-    from pgvector.psycopg import register_vector
-    register_vector(conn)
+    # La conexión debe tener registrado el adaptador de pgvector (register_vector): lo hacen
+    # Sistema.__init__ y main(), una sola vez por conexión.
     vec_filas, lex_filas = [], []
     with conn.transaction():
         if modo in ("hibrida", "vectorial"):
@@ -110,7 +110,9 @@ def main():
     ap.add_argument("--candidatos", type=int, default=config.CANDIDATOS)
     ap.add_argument("--ef-search", type=int, default=config.EF_SEARCH)
     a = ap.parse_args()
+    from pgvector.psycopg import register_vector
     with config.conectar(config.BD_VEC) as conn:
+        register_vector(conn)
         r = buscar(conn, a.consulta, a.modo, a.top_k, a.candidatos, a.ef_search)
     print(f"modo={a.modo} top_k={a.top_k} sim_max={r['sim_max']}")
     for f in r["resultados"]:
