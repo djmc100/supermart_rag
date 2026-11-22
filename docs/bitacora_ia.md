@@ -1,12 +1,11 @@
 # Bitácora de uso de IA – Tarea Extraclase RAG SuperMart (Equipo 1)
 
-Esta bitácora tiene dos partes:
+Esta bitácora cubre el **asistente de programación (Claude, de Anthropic)**: cada tarea que se le
+encargó, qué produjo y cómo se validó. La entrada se escribe cuando el asistente termina la tarea; el campo
+**Validación** lo completa el equipo después de comprobarlo (mientras no lo haga, dice PENDIENTE).
 
-1. **Asistente de programación (Claude, de Anthropic):** cada tarea que le encargamos, qué produjo y
-   cómo se validó. La entrada se escribe cuando el asistente termina la tarea; el campo
-   **Validación** lo completa el equipo después de comprobarlo (mientras no lo haga, dice PENDIENTE).
-2. **LLM asignado (Llama 3.2 1B vía Ollama):** prompts que se le enviaron y cómo se validaron sus
-   respuestas (sección al final; se alimenta con `python src/rag.py --registrar ...`).
+Los prompts enviados al **LLM asignado (Llama 3.2 1B vía Ollama)** y cómo se validaron sus respuestas
+están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta con `python src/rag.py --registrar`).
 
 > Aviso de transparencia: el esqueleto del código se generó en una sesión de chat con Claude **sin
 > acceso a PostgreSQL, Ollama ni a los paquetes del pipeline** (sin red). Por eso las pruebas que se
@@ -14,7 +13,7 @@ Esta bitácora tiene dos partes:
 > `tests/`). Todo lo que toca PostgreSQL, pgvector, Extractous, Ollama o RAGAS está **sin ejecutar**
 > hasta que el equipo lo corra y complete la validación de cada entrada.
 
-## Parte 1 – Asistente de programación
+## Entradas
 
 ### 2026-11-21 – Estructura inicial del repositorio y Git
 - Petición: preparar el repositorio `supermart_rag` con toda la estructura Git para subirlo luego a GitHub, a partir del zip con los datos, los trabajos PDI y los SQL ya hechos.
@@ -57,4 +56,10 @@ Esta bitácora tiene dos partes:
 - Petición: crear el dataset (5 estructuradas, 5 documentales, 5 mixtas, con respuesta de referencia), ejecutar el pipeline guardando respuestas/contextos/tiempos/RAM y evaluar con RAGAS usando un juez distinto del generador, en fases separadas y sin ocultar fallos del juez.
 - Resultado: `eval/preguntas.json` (15 preguntas; cada una con `referencia`, `fuentes_esperadas` y `verificacion` —consulta SQL y valores esperados, o documento y frases literales—; todas con `verificada_por_equipo: false`), `eval/preguntas_sin_respuesta.json` (4 preguntas fuera de dominio, una de ellas —O3, porcentaje máximo de descuento— sobre un documento relevante que no contiene la cifra), `src/evaluacion.py` con subcomandos `generar` (mide tiempo y RAM de Ollama con muestreo cada 0,25 s), `probar-juez` (llamada mínima con JSON + ejemplo corto conocido; si falla, `evaluar` se cancela), `evaluar` (un solo worker, escritura incremental, `--reanudar`, NaN y errores registrados con su motivo), `resumen` y `verificar-referencias` (contrasta las referencias con el DW real y con los textos de los documentos); `tests/test_evaluacion.py` y `tests/test_dataset.py`. Las referencias estructuradas se calcularon con la réplica en SQLite de la limpieza de PDI; las documentales, de los textos extraídos de los PDF/DOCX (se comprobó que las 21 frases citadas aparecen literalmente). Se evalúa `respuesta_modelo` (sin la línea «Fuentes:» que añade el código).
 - Validación: PENDIENTE (el equipo debe: ejecutar `python src/evaluacion.py verificar-referencias` contra su DW real —si los céntimos difieren, manda el DW y se corrige la referencia—, leer las referencias de los documentos y solo entonces marcarlas como verificadas; comprobar con `python src/verificar_entorno.py` que la API de RAGAS instalada coincide con la que usa el código (`ragas.metrics.collections`, `llm_factory`, `.ascore`, embeddings para `answer_relevancy`). Esta es la parte MÁS probable de requerir ajustes: se escribió sin poder consultar la versión instalada de RAGAS. Solo se probó aquí la lógica pura (promedios, fallos, tablas, archivos) y el dataset contra SQLite).
+- Cambios posteriores: –
+
+### 2026-11-21 – Fase 6-7: documentación y prueba del flujo completo
+- Petición: escribir README (instalación, ejecución, cambios del stack justificados), manual de usuario, guía de defensa y las plantillas de evidencias del ETL y del análisis del LLM; dejar todo listo para probarlo.
+- Resultado: `README.md`, `docs/manual_usuario.md`, `docs/guia_defensa.md`, `docs/evidencias_etl.md` (plantilla), `docs/analisis_llm.md` (**plantilla sin redactar a propósito**: el análisis de una página y el ejemplo de alucinación deben salir de resultados reales), `docs/bitacora_llm_asignado.md`, y `tests/test_rag_flujo.py` (flujo completo de `Sistema.responder` con BD y LLM simulados: umbral, mixtas, enriquecimiento de la búsqueda con el resultado SQL, citas, `--solo-recuperacion`). No se generó ninguna métrica, tiempo, resultado de RAGAS ni ejemplo de alucinación: no se ejecutó el LLM.
+- Validación: PENDIENTE (el equipo sigue el README en una máquina limpia —prueba de reproducibilidad por alguien que no lo montó— y corrige lo que falle; comprueba los comandos de PDI/`kitchen.sh` y las rutas con su instalación real).
 - Cambios posteriores: –
