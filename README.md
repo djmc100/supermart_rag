@@ -1,0 +1,217 @@
+# SuperMart RAG – Tarea Extraclase Integradora (Equipo 1 · Llama 3.2 1B)
+
+Sistemas de Información · 4.º año de Ciencia de la Computación · curso 2026-2027.
+
+Pipeline completo sobre el caso SuperMart: **fuentes → ETL en Pentaho → mercado de datos + Data Vault (PostgreSQL) →
+documentos (PDF/DOCX) → chunking → embeddings → pgvector → búsqueda híbrida → RAG con Llama 3.2 1B → evaluación con RAGAS.**
+Todo corre **de forma nativa en Linux** (sin Docker) y en local: Ollama y PostgreSQL en `localhost`.
+
+```
+ ventas.csv, clientes.json,            ┌────────────────────────┐
+ productos/proveedores/tiendas.xlsx ──►│ Pentaho PDI (.ktr/.kjb)│──► supermart_dw (mercado)  ┐
+                                       └────────────────────────┘──► supermart_dv (Data Vault)│ SQL predefinido
+ PDF/DOCX (contratos, fichas,                                                                 ▼
+ políticas, manuales) ─► Extractous ─► chunks ─► MiniLM ─► doc_chunks (pgvector+tsvector) ─► ENRUTADOR ─► Llama 3.2 1B ─► respuesta + citas
+                                                                  búsqueda híbrida (RRF) ──────┘ (reglas)
+```
+
+## 1. Qué LLM y qué orquestador se usaron
+
+| Componente | Elección |
+|---|---|
+| LLM asignado | **Llama 3.2 1B** (`llama3.2:1b`) vía Ollama, `temperature=0` |
+| Orquestación | **LangChain**: se usa `langchain_ollama.ChatOllama` para llamar al modelo. La cadena RAG (enrutar → recuperar → armar contexto → generar → citar) está escrita a mano en `src/rag.py` para que cada paso se pueda explicar y modificar en la defensa. |
+| Juez de RAGAS | `qwen2.5:3b` vía Ollama (distinto del generador, `temperature=0`). **Pendiente de confirmar con la profesora** para que sea igual en todos los equipos. |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (384 dim.) |
+
+## 2. Cambios respecto al stack base (justificación)
+
+El stack obligatorio (Pentaho, PostgreSQL + pgvector, Extractous, sentence-transformers, RAGAS) **no se cambió**. Estas son las decisiones propias:
+
+| Decisión | Por qué |
+|---|---|
+| Búsqueda léxica con `tsvector` de PostgreSQL (no BM25 en Python) | Todo queda dentro de la base, sin otro índice que mantener ni cargar en RAM (la laptop tiene ~1,9 GB libres). |
+| Consulta léxica con `to_tsquery` y **OR** entre palabras (no `plainto_tsquery`) | `plainto_tsquery` exige que estén *todas* las palabras de la pregunta en el chunk; con preguntas en lenguaje natural casi nunca devolvería nada. Con OR, `ts_rank_cd` ordena por cuántas aparecen y por su cercanía. |
+| El título del documento se antepone a cada chunk (para el embedding y para `tsv`) | Los 25 contratos son casi idénticos: sin el nombre del proveedor, un chunk de la «cláusula cuarta» no se distingue del de otro contrato. |
+| `doc_chunks` vive en `supermart_dv` (configurable con `BD_VEC`) | La orientación indica pgvector «para el Data Vault y los embeddings». |
+| Enrutador por reglas y SQL predefinido | Un modelo de 1B clasifica mal y genera SQL poco fiable (ver `sql/consultas_estructuradas.sql`). |
+| Umbral de similitud → «No tengo información suficiente para responder.» sin llamar al LLM | Evita que el modelo de 1B invente cuando no se recuperó nada relevante. |
+| Si el modelo no cita, el código añade una línea `Fuentes:` | Un 1B olvida el formato de cita; esa línea la escribe el código (el modelo no se evalúa por ella: RAGAS usa `respuesta_modelo`). |
+| `langchain-huggingface` y `rank-bm25` no se instalan | No se usan (los embeddings se calculan directamente con sentence-transformers). |
+
+## 3. Requisitos
+
+- Linux. Hardware de referencia (muy limitado): **3,7 GB de RAM** (~1,9 GB disponibles) y 6 GB de swap. Solo **un modelo cargado a la vez**.
+- PostgreSQL 16 con la extensión **pgvector**, Ollama, Python 3.10+, Pentaho Data Integration (Spoon/Kitchen).
+- Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; `qwen2.5:3b` ≈ 2 GB; MiniLM ≈ 90 MB). Si hay un cortafuegos (OpenSnitch) que bloquee la descarga, crea una regla temporal.
+
+## 4. Instalación paso a paso
+
+```bash
+# 1) Ollama y los modelos (necesita internet una vez)
+curl -fsSL https://ollama.com/install.sh | sh
+# Limitar a un modelo cargado a la vez (sistema con systemd):
+sudo systemctl edit ollama        # añadir bajo [Service]:
+#   Environment="OLLAMA_MAX_LOADED_MODELS=1"
+#   Environment="OLLAMA_NUM_PARALLEL=1"
+sudo systemctl restart ollama
+ollama pull llama3.2:1b
+ollama pull qwen2.5:3b            # juez de RAGAS (solo para la fase de evaluación)
+
+# 2) PostgreSQL + pgvector (ajusta 16 a tu versión)
+sudo apt install postgresql-16 postgresql-16-pgvector
+
+# 3) Entorno Python
+python3 -m venv .venv && source .venv/bin/activate     # o tu entorno existente
+pip install -r requirements.txt
+# Modelo de embeddings (una vez, con internet):
+python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+
+# 4) Credenciales (NO se suben a Git)
+cp .env.example .env && nano .env
+
+# 5) Comprobar que todo está listo
+python src/verificar_entorno.py
+```
+
+> `requirements.txt` aún no tiene versiones fijadas (se escribió sin poder instalar). Tras instalar:
+> `pip freeze > requirements.lock.txt` y fija las versiones en `requirements.txt`.
+
+## 5. Crear las bases y cargarlas con Pentaho
+
+```bash
+# Mercado de datos
+createdb -U postgres supermart_dw
+psql -U postgres -d supermart_dw -f sql/SupermartDW.sql
+
+# Data Vault. Atención: SupermartDV.sql empieza con CREATE DATABASE ... LC_COLLATE='es_CU'.
+# Si tu sistema no tiene ese locale falla: crea la base con  createdb -U postgres supermart_dv
+# y ejecuta el script sin las primeras líneas de CREATE DATABASE.
+psql -U postgres -f sql/SupermartDV.sql
+
+# Tabla de documentos (pgvector) en la base BD_VEC (por defecto supermart_dv)
+psql -U postgres -d supermart_dv -f sql/init_pgvector.sql
+```
+
+Los trabajos de PDI leen las credenciales de las variables `PG_USER` y `PG_PASS` (están en los `.ktr`/`.kjb`; no hay contraseñas en el repo).
+Defínelas en `~/.kettle/kettle.properties`:
+
+```
+PG_USER=postgres
+PG_PASS=tu_clave
+```
+
+Luego, desde Spoon o con Kitchen (la ruta de `kitchen.sh` depende de dónde instalaste PDI):
+
+```bash
+kitchen.sh -file=pentaho/Trabajos/Job_Carga_DW.kjb -level=Basic
+kitchen.sh -file=pentaho/Trabajos/Job_Carga_DV.kjb -level=Basic
+```
+
+Evidencia del ETL (guárdala en `docs/evidencias_etl.md`):
+
+```bash
+psql -U postgres -d supermart_dw -f sql/conteo_filas_dw.sql
+psql -U postgres -d supermart_dv -f sql/conteo_filas_dv.sql
+```
+
+Según la lógica de PDI sobre los datos fuente, `fact_ventas` debe quedar con **474 filas** (500 leídas − 26 rechazadas por cantidad ≤ 0, que quedan en `pentaho/rechazados/`).
+
+## 6. Ejecutar el pipeline
+
+```bash
+# Ingesta de los 200 documentos (idempotente: repetirla no duplica)
+python src/ingesta.py --dry-run                    # solo extrae y trocea (sin BD ni embeddings)
+python src/ingesta.py                              # chunk_size=500, overlap=80
+python src/ingesta.py --chunk-size 200 --overlap 40
+
+# Probar la recuperación por separado (para comparar vectorial / léxica / híbrida)
+python src/recuperacion.py --consulta "plazo de reposición Molinos del Sur" --modo vectorial
+python src/recuperacion.py --consulta "plazo de reposición Molinos del Sur" --modo lexica
+python src/recuperacion.py --consulta "plazo de reposición Molinos del Sur" --modo hibrida
+
+# Preguntar (un solo comando)
+python src/rag.py --pregunta "¿Cuáles son las ventas netas totales por región?"
+python src/rag.py                                  # modo interactivo
+python src/rag.py --pregunta "..." --solo-recuperacion   # ver el contexto sin llamar al LLM
+python src/rag.py --pregunta "..." --registrar     # guarda la interacción para la bitácora de IA
+```
+
+**Calibrar el umbral de «sin información».** `UMBRAL_SIMILITUD = 0.25` es un valor inicial *sin calibrar*. Pasa las preguntas de `eval/preguntas_sin_respuesta.json` y las 15 del dataset con `--solo-recuperacion`, mira `sim_max` de cada una y elige un valor que separe unas de otras. Anota el criterio en el README.
+
+## 7. Evaluación (en fases; ver `src/evaluacion.py`)
+
+```bash
+python src/evaluacion.py verificar-referencias      # referencias del dataset vs DW real y documentos
+python src/evaluacion.py generar                    # fase 1: Llama 1B responde y se miden tiempo y RAM
+python src/evaluacion.py generar --preguntas eval/preguntas_sin_respuesta.json --sufijo _sin_respuesta
+ollama stop llama3.2:1b                             # libera la RAM antes del juez
+python src/evaluacion.py probar-juez                # prueba mínima del juez: si falla, NO seguir
+python src/evaluacion.py evaluar --entrada eval/resultados/respuestas_llama3.2-1b.json     # lento en CPU
+python src/evaluacion.py resumen --respuestas eval/resultados/respuestas_llama3.2-1b.json \
+       --ragas eval/resultados/ragas_llama3.2-1b__qwen2.5-3b.json --salida eval/resultados/resumen_llama3.2-1b.md
+```
+
+- Cierra el navegador y otras aplicaciones al generar y al evaluar. La fase `evaluar` solo lee el archivo guardado: puede correr en otra máquina con más RAM (con `qwen2.5:7b` si tiene ≥ 8 GB libres).
+- RAGAS en CPU es **lento**: lánzalo por la noche o por lotes (`--reanudar` continúa donde se quedó).
+- Si el juez devuelve NaN o JSON inválido, **no se oculta**: queda en el archivo con su motivo y el resumen lo lista.
+- Los archivos de `eval/resultados/` son datos crudos: no se editan a mano.
+- `answer_relevancy` necesita embeddings; se usa el mismo MiniLM local. La API de embeddings de RAGAS cambia entre versiones: si falla, `evaluar` lo registra y el motivo sale en el resumen.
+
+**Mediciones para la diapositiva comparativa:** `generar` guarda tiempo medio, RAM de Ollama en reposo (modelo cargado, sin consulta) y pico durante la respuesta. Compleméntalo mirando `htop` y `ollama ps` durante la defensa.
+
+## 8. Parámetros que se cambian en la defensa
+
+| Cambio | Cómo |
+|---|---|
+| Tamaño de chunk / solape | `python src/ingesta.py --chunk-size 200 --overlap 40` (re-ingesta sin duplicar) |
+| Prompt del sistema | `python src/rag.py --pregunta "..." --prompt-archivo mi_prompt.txt` (o editar `PROMPT_SISTEMA` en `src/config.py`) |
+| `top_k` / `ef_search` / umbral | `--top-k 3`, `--ef-search 100`, `--umbral 0.3` |
+| Modelo de embeddings (experimento extra) | `python src/ingesta.py --modelo sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` y `MODELO_EMBEDDINGS=...` en `.env` (también 384 dim.) |
+
+Ver `docs/guia_defensa.md`.
+
+## 9. Pruebas automáticas
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Cubren: chunking, `tsquery`, RRF y fusión, enrutador (las 15 preguntas + 4 fuera de dominio), citas, métricas/resúmenes, coherencia del dataset y las 15 consultas SQL ejecutadas **sobre SQLite** con los datos reales del caso (réplica de la limpieza de PDI en `tests/helpers_sqlite.py`).
+**No cubren** PostgreSQL/pgvector, Extractous, Ollama ni RAGAS: eso solo se valida ejecutando el pipeline real (ver la columna «Validación» de `docs/bitacora_ia.md`).
+
+## 10. Estructura del repositorio
+
+```
+README.md  requirements.txt  .env.example  .gitignore
+docs/      bitacora_ia.md  manual_usuario.md  analisis_llm.md  guia_defensa.md  evidencias_etl.md
+pentaho/   Trabajos/ Transformaciones/ datos/ rechazados/
+sql/       SupermartDW.sql SupermartDV.sql Gobernanza_supermart_dv.sql init_pgvector.sql
+           consultas_estructuradas.sql conteo_filas_dw.sql conteo_filas_dv.sql
+data/documentos/   contratos/ fichas_tecnicas/ manuales/ politicas/   (originales, no modificar)
+src/       config.py texto.py consultas.py enrutador.py ingesta.py recuperacion.py rag.py evaluacion.py verificar_entorno.py
+eval/      preguntas.json preguntas_sin_respuesta.json resultados/
+tests/
+```
+
+## 11. Límites y hallazgos conocidos (para el análisis)
+
+- Los documentos están muy **plantillados**: los 25 contratos solo cambian en el nombre, el país, el ID y la fecha; las políticas tienen tres apartados genéricos y los manuales, pasos genéricos. Muchas preguntas documentales son, por tanto, difíciles de distinguir por contenido y dependen del título del documento.
+- El caso de estudio habla de 12 tiendas y 6 categorías en 3 regiones; los datos fuente traen **8 tiendas** (3 Occidente, 3 Centro, 2 Oriente). Las respuestas siguen los datos cargados.
+- La edad y el rango de edad de `dim_cliente` se calculan con la fecha de la carga (PDI usa la fecha actual), así que cambian con el tiempo.
+- MiniLM está entrenado sobre todo en inglés; con documentos en español rinde peor. El modelo multilingüe es un experimento extra (sección 8).
+- Un modelo de 1B puede ignorar el contexto y alucinar aunque el prompt sea estricto: es parte del análisis (`docs/analisis_llm.md`), que se redacta **con resultados reales**.
+
+## 12. Subir a GitHub
+
+```bash
+git remote add origin git@github.com:USUARIO/supermart_rag.git
+git push -u origin main
+```
+
+`.env`, entornos virtuales, `CLAUDE.md` y `.claude/` están en `.gitignore`. Los commits actuales usan un autor genérico: para ponerte como autor
+`git rebase -r --root --exec 'git commit --amend --reset-author --no-edit'` (tras `git config user.name/user.email`).
+
+## 13. Reproducibilidad
+
+Antes de entregar, que **una persona que no lo haya montado** clone el repo en una máquina limpia (o usuario nuevo) y siga solo este README. Todo lo que falle se corrige aquí.
