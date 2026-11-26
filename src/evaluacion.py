@@ -217,7 +217,16 @@ def cliente_ollama():
     return AsyncOpenAI(api_key="ollama", base_url=config.OLLAMA_URL.rstrip("/") + "/v1")
 
 
+def importar_ragas():
+    """Importa ragas aplicando, si hace falta, el parche de compat_ragas (ver ese módulo)."""
+    import compat_ragas
+    compat_ragas.importar_ragas()
+    if compat_ragas.aviso():
+        print(compat_ragas.aviso())
+
+
 def crear_juez(modelo, cliente):
+    importar_ragas()
     from ragas.llms import llm_factory
     try:
         return llm_factory(modelo, client=cliente, temperature=0, max_tokens=2048)
@@ -231,6 +240,7 @@ def crear_embeddings():
     """Embeddings para answer_relevancy: el mismo modelo del pipeline (local, sin descargas nuevas).
     La API de embeddings de RAGAS cambia entre versiones: se prueban dos formas y, si ninguna sirve,
     se devuelve (None, motivo) y answer_relevancy queda registrada como fallida (no se oculta)."""
+    importar_ragas()
     errores = []
     try:
         from ragas.embeddings import HuggingFaceEmbeddings
@@ -246,6 +256,7 @@ def crear_embeddings():
 
 
 def crear_metricas(juez, embeddings):
+    importar_ragas()
     from ragas.metrics.collections import AnswerRelevancy, ContextPrecision, Faithfulness
     metricas = {"faithfulness": Faithfulness(llm=juez), "context_precision": ContextPrecision(llm=juez)}
     if embeddings is not None:

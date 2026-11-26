@@ -64,6 +64,13 @@ def bases():
 
 def apis():
     print("Firmas reales de las APIs (comparar con lo que usa el código):")
+    try:
+        import compat_ragas
+        compat_ragas.importar_ragas()
+        if compat_ragas.aviso():
+            print("  [AVISO] " + compat_ragas.aviso())
+    except Exception as e:  # noqa: BLE001 - se informa abajo, junto con las demás APIs
+        mal(f"ragas no se pudo importar ni con el parche: {type(e).__name__}: {e}")
     objetivos = [("extractous", "Extractor.extract_file_to_string"),
                  ("ragas.llms", "llm_factory"),
                  ("ragas.metrics.collections", "Faithfulness"),
