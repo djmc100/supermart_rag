@@ -137,7 +137,17 @@ python src/rag.py --pregunta "..." --solo-recuperacion   # ver el contexto sin l
 python src/rag.py --pregunta "..." --registrar     # guarda la interacción para la bitácora de IA
 ```
 
-**Calibrar el umbral de «sin información».** `UMBRAL_SIMILITUD = 0.25` es un valor inicial *sin calibrar*. Pasa las preguntas de `eval/preguntas_sin_respuesta.json` y las 15 del dataset con `--solo-recuperacion`, mira `sim_max` de cada una y elige un valor que separe unas de otras. Anota el criterio en el README.
+### Pruebas guiadas de recuperación y RAG (en lote, no una a una)
+
+```bash
+python src/pruebas_manuales.py recuperacion   # 10 consultas (eval/consultas_recuperacion.json) en los 3 modos -> eval/resultados/comparacion_modos.md
+python src/pruebas_manuales.py umbral         # sim_max de las 15 preguntas + 4 sin respuesta -> candidato de umbral
+python src/pruebas_manuales.py rag            # pregunta todo al RAG, registra y prepara filas -> eval/resultados/borrador_bitacora_llm.md
+```
+
+- `recuperacion` automatiza la tabla «cuándo gana la vectorial y cuándo la léxica»: muestra en qué posición aparece el documento esperado con cada modo. Las consultas son una propuesta: cámbialas o amplíalas. La explicación de *por qué* gana cada modo la redactas tú (ejemplos para el informe).
+- `umbral` imprime la similitud máxima de cada pregunta. Si todas las que deben usar documentos superan a todas las que deben rechazarse, propone el punto medio como **candidato** (si se solapan, no propone nada: documéntalo como limitación). O3 se excluye del cálculo a propósito: su documento es relevante, así que solo puede resolverla el modelo. Pon el valor elegido en `UMBRAL_SIMILITUD` (`src/config.py`) y anota el criterio aquí.
+- `rag` deja las respuestas completas en `eval/resultados/consultas_manuales.jsonl` y un borrador de filas para `docs/bitacora_llm_asignado.md` con «Cómo se validó» en **PENDIENTE**: lo completas tú tras comprobar cada respuesta contra SQL o el documento.
 
 ## 7. Evaluación (en fases; ver `src/evaluacion.py`)
 

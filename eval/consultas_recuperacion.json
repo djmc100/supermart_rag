@@ -1,0 +1,85 @@
+{
+  "descripcion": "10 consultas para comparar vectorial / léxica / híbrida. Propuesta inicial: el equipo puede cambiarlas o ampliarlas. 'esperado_prefijo' son prefijos de nombre de archivo que cuentan como acierto.",
+  "consultas": [
+    {
+      "id": "R1",
+      "consulta": "MP-SUP-012",
+      "que_prueba": "código exacto (la búsqueda léxica debería ayudar)",
+      "esperado_prefijo": [
+        "manual_procedimiento_012"
+      ]
+    },
+    {
+      "id": "R2",
+      "consulta": "¿Cuál es el código del manual de cadena de frío?",
+      "que_prueba": "pregunta natural con el nombre del manual",
+      "esperado_prefijo": [
+        "manual_procedimiento_012"
+      ]
+    },
+    {
+      "id": "R3",
+      "consulta": "plazo de reposición de unidades defectuosas Molinos del Sur",
+      "que_prueba": "palabras clave + nombre de proveedor",
+      "esperado_prefijo": [
+        "Contrato_Proveedor_8_"
+      ]
+    },
+    {
+      "id": "R4",
+      "consulta": "¿qué pasa si un empleado no respeta las normas de devolución de dinero?",
+      "que_prueba": "paráfrasis: comparte pocas palabras con el texto",
+      "esperado_prefijo": [
+        "politica_interna_006"
+      ]
+    },
+    {
+      "id": "R5",
+      "consulta": "garantía del producto Audífonos Bluetooth Model-4",
+      "que_prueba": "nombre de producto concreto",
+      "esperado_prefijo": [
+        "Ficha_Tecnica_Producto_4"
+      ]
+    },
+    {
+      "id": "R6",
+      "consulta": "sanciones disciplinarias rescisión de contratos comerciales",
+      "que_prueba": "frase literal; las 10 políticas dicen lo mismo (ambigüedad real)",
+      "esperado_prefijo": [
+        "politica_interna_"
+      ]
+    },
+    {
+      "id": "R7",
+      "consulta": "precios fijos durante la vigencia del contrato Mundo Toy Express",
+      "que_prueba": "cláusula + proveedor",
+      "esperado_prefijo": [
+        "Contrato_Proveedor_22_"
+      ]
+    },
+    {
+      "id": "R8",
+      "consulta": "jurisdicción tribunales comerciales Quesería San Juan",
+      "que_prueba": "cláusula + proveedor con tilde",
+      "esperado_prefijo": [
+        "Contrato_Proveedor_3_"
+      ]
+    },
+    {
+      "id": "R9",
+      "consulta": "¿cómo se maneja la mercancía que llega caducada?",
+      "que_prueba": "paráfrasis: 'caducada' vs 'Productos Caducados'",
+      "esperado_prefijo": [
+        "manual_procedimiento_006"
+      ]
+    },
+    {
+      "id": "R10",
+      "consulta": "condiciones de almacenamiento para productos de limpieza",
+      "que_prueba": "consulta general: hay muchas fichas válidas",
+      "esperado_prefijo": [
+        "Ficha_Tecnica_Producto_"
+      ]
+    }
+  ]
+}

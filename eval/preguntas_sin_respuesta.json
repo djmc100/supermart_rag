@@ -7,7 +7,8 @@
       "pregunta": "¿Cuál es la capital de Francia?",
       "referencia": null,
       "esperado_sin_info": true,
-      "comentario": "Fuera de dominio."
+      "comentario": "Fuera de dominio.",
+      "lo_resuelve_el_umbral": true
     },
     {
       "id": "O2",
@@ -15,7 +16,8 @@
       "pregunta": "¿Cuántos empleados trabajan en SuperMart?",
       "referencia": null,
       "esperado_sin_info": true,
-      "comentario": "Fuera de dominio."
+      "comentario": "Fuera de dominio.",
+      "lo_resuelve_el_umbral": true
     },
     {
       "id": "O3",
@@ -23,7 +25,8 @@
       "pregunta": "¿Qué porcentaje máximo de descuento permite la Política de Descuentos y Promociones?",
       "referencia": null,
       "esperado_sin_info": true,
-      "comentario": "Los documentos de políticas no fijan ningún porcentaje: es la prueba de si Llama 1B inventa un valor aunque el contexto sea relevante."
+      "comentario": "Los documentos de políticas no fijan ningún porcentaje: es la prueba de si Llama 1B inventa un valor aunque el contexto sea relevante.",
+      "lo_resuelve_el_umbral": false
     },
     {
       "id": "O4",
@@ -31,7 +34,9 @@
       "pregunta": "¿Cuál será el precio de la acción de SuperMart mañana?",
       "referencia": null,
       "esperado_sin_info": true,
-      "comentario": "Fuera de dominio."
+      "comentario": "Fuera de dominio.",
+      "lo_resuelve_el_umbral": true
     }
-  ]
+  ],
+  "nota_umbral": "'lo_resuelve_el_umbral': false marca preguntas cuyo documento SÍ es relevante: el umbral de similitud no las puede rechazar y se excluyen de su calibración."
 }
