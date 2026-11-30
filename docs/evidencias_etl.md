@@ -57,19 +57,31 @@ Coherencia entre ambos modelos: 474 hechos en el mercado y 474 en `link_venta`/`
 
 ## Limpieza comprobada
 
-Solo se marcan los puntos que respaldan las salidas anteriores; el resto está pendiente de comprobar con una consulta sobre el DW.
+Consultas ejecutadas sobre `supermart_dw` y `supermart_dv` (2026-11-30). Todos los resultados coinciden con lo que se calcula
+aplicando la limpieza de PDI a los datos fuente.
 
-- [ ] Fechas con dos formatos (`YYYY-MM-DD` y `DD/MM/YYYY`) unificadas.
-- [ ] Ventas sin cliente asignadas al cliente desconocido (−1) (en los datos fuente: 39 de las 474 válidas).
-- [ ] Precios con `$` y coma decimal convertidos a número.
-- [ ] Descuentos fuera de [0, 1] puestos a 0.
-- [x] Categorías y regiones normalizadas (tablas de arriba).
-- [ ] Países normalizados.
-- [x] 26 ventas con cantidad ≤ 0 en `pentaho/rechazados/` y `fact_ventas` con 474 filas.
+- [x] **Fechas con dos formatos** (`YYYY-MM-DD` y `DD/MM/YYYY`, 237 filas de cada uno en el CSV) unificadas: las 474 ventas tienen su fila en `dim_tiempo` (0 sin coincidencia) y van del 2023-01-02 al 2023-12-31 (también en `sat_venta`). Las fechas de contrato de proveedor (también con dos formatos) no tienen ninguna nula (rango 2020-03-09 a 2022-09-03).
+- [x] **Ventas sin cliente asignadas al cliente desconocido (−1)**: 39 de las 474 en `fact_ventas` (`cliente_key` 0) y 39 en `link_venta`; ninguna venta queda con cliente, producto o tienda huérfanos (0, 0, 0).
+- [x] **Precios con `$` y coma decimal convertidos a número**: 0 precios base nulos o ≤ 0 en `dim_producto`; precio unitario implícito en ventas entre 8,02 y 498,64, sin importes brutos ≤ 0; 0 precios inválidos en `sat_venta`. (El CSV de ventas trae 95 precios con `$`.)
+- [x] **Descuentos fuera de [0, 1] puestos a 0**: 0 fuera de rango en `fact_ventas` y en `sat_venta`; 36 ventas con descuento 0 (30 corregidas —11 negativos y 19 mayores que 1— más 6 que ya venían en 0); descuento máximo 0,30; importe neto = bruto − descuento en las 474.
+- [x] **Categorías, regiones y países normalizados**: categorías y regiones (tablas de arriba) y siete países de proveedor sin variantes (`USA` → Estados Unidos, `Peru` → Perú, `Mexico` → México, `Espana` → España):
+
+| País (`dim_producto`) | Productos | | País (`sat_proveedor`) | Proveedores |
+|---|---|---|---|---|
+| Perú | 44 | | Perú | 6 |
+| México | 23 | | México | 4 |
+| Argentina | 22 | | Estados Unidos | 4 |
+| España | 21 | | Argentina | 4 |
+| Estados Unidos | 18 | | Chile | 3 |
+| Chile | 17 | | España | 3 |
+| Colombia | 5 | | Colombia | 1 |
+| **Total** | **150** | | **Total** | **25** |
+
+- [x] **26 ventas con cantidad ≤ 0** en `pentaho/rechazados/` y `fact_ventas` con 474 filas.
 
 ## Descripción de cada transformación
 
-Las frases salen de los pasos de cada `.ktr`/`.kjb`. Las capturas de pantalla de Spoon van en `docs/capturas/` (una por transformación, con el nombre del `.ktr`); **pendientes de añadir**.
+Las frases salen de los pasos de cada `.ktr`/`.kjb` (en `pentaho/Transformaciones/` y `pentaho/Trabajos/`).
 
 ### Mercado de datos (`Job_Carga_DW.kjb`: vacía las tablas, inserta el cliente desconocido y ejecuta las cinco transformaciones en este orden)
 

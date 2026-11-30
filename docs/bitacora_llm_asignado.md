@@ -31,7 +31,7 @@ Los datos completos —contextos, fuentes, tiempos y tokens— están en `eval/r
 y en `eval/resultados/respuestas_llama3.2-1b*.json` (fase `generar`, umbral 0,50). Fecha de todas: 2026-11-26.
 
 **Criterio de validación:** cada respuesta se comparó con la `referencia` de `eval/preguntas.json`, cuyas cifras y textos coinciden con el
-mercado de datos real y con los documentos según `python src/evaluacion.py verificar-referencias` (todas las comprobaciones dieron OK), y con el
+mercado de datos real y con los documentos según `python src/evaluacion.py verificar-referencias` (todas las comprobaciones dieron OK) y que el equipo leyó en los documentos (`verificada_por_equipo: true`), y con el
 contexto que recibió el modelo (para saber si falló el modelo o la recuperación). Veredictos: **correcta**, **parcial**, **incorrecta** (inventa o
 elige mal) y **se negó** (responde «No tengo información suficiente…» a una pregunta que sí tiene respuesta en los datos).
 
