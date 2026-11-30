@@ -21,7 +21,7 @@ Todo corre **de forma nativa en Linux** (sin Docker) y en local: Ollama y Postgr
 |---|---|
 | LLM asignado | **Llama 3.2 1B** (`llama3.2:1b`) vía Ollama, `temperature=0` |
 | Orquestación | **LangChain**: se usa `langchain_ollama.ChatOllama` para llamar al modelo. La cadena RAG (enrutar → recuperar → armar contexto → generar → citar) está escrita a mano en `src/rag.py` para que cada paso se pueda explicar y modificar en la defensa. |
-| Juez de RAGAS | `qwen2.5:3b` vía Ollama (distinto del generador, `temperature=0`). **Pendiente de confirmar con la profesora** para que sea igual en todos los equipos. |
+| Juez de RAGAS | **`qwen2.5:7b`** vía Ollama (distinto del generador, `temperature=0`). El juez era de libre elección; `qwen2.5:3b` se probó antes y no dio buenos resultados. La fase `evaluar` se ejecutó en **Google Colab** (el resto del pipeline, en la laptop). |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (384 dim.) |
 
 ## 2. Cambios respecto al stack base (justificación)
@@ -35,15 +35,16 @@ El stack obligatorio (Pentaho, PostgreSQL + pgvector, Extractous, sentence-trans
 | El título del documento se antepone a cada chunk (para el embedding y para `tsv`) | Los 25 contratos son casi idénticos: sin el nombre del proveedor, un chunk de la «cláusula cuarta» no se distingue del de otro contrato. |
 | `doc_chunks` vive en `supermart_dv` (configurable con `BD_VEC`) | La orientación indica pgvector «para el Data Vault y los embeddings». |
 | Enrutador por reglas y SQL predefinido | Un modelo de 1B clasifica mal y genera SQL poco fiable (ver `sql/consultas_estructuradas.sql`). |
-| Umbral de similitud → «No tengo información suficiente para responder.» sin llamar al LLM | Evita que el modelo de 1B invente cuando no se recuperó nada relevante. |
+| Umbral de similitud (**0,50**) → «No tengo información suficiente para responder.» sin llamar al LLM | Evita que el modelo de 1B invente cuando no se recuperó nada relevante. Está calibrado con datos reales, pero las similitudes se solapan: ver la sección «Umbral de “sin información”». |
 | Si el modelo no cita, el código añade una línea `Fuentes:` | Un 1B olvida el formato de cita; esa línea la escribe el código (el modelo no se evalúa por ella: RAGAS usa `respuesta_modelo`). |
-| `langchain-huggingface` y `rank-bm25` no se instalan | No se usan (los embeddings se calculan directamente con sentence-transformers). |
+| `langchain-huggingface` y `rank-bm25` no se usan | Aparecen en `requirements.lock.txt` (están instaladas en el entorno) pero el código no las importa: los embeddings se calculan directamente con sentence-transformers y la búsqueda léxica es `tsvector`. |
+| Parche de compatibilidad `src/compat_ragas.py` | Con `ragas 0.4.3` y `langchain-community 0.4.2`, `import ragas` falla (`ModuleNotFoundError: langchain_community.chat_models.vertexai`) aunque no se use Vertex AI. El parche registra un módulo vacío solo para esos imports; bajar `langchain-community` a 0.3.x se descartó porque obligaba a bajar `langchain-core` y rompía `langchain`/`langchain-ollama` 1.x. |
 
 ## 3. Requisitos
 
 - Linux. Hardware de referencia (muy limitado): **3,7 GB de RAM** (~1,9 GB disponibles) y 6 GB de swap. Solo **un modelo cargado a la vez**.
 - PostgreSQL 16 con la extensión **pgvector**, Ollama, Python 3.10+, Pentaho Data Integration (Spoon/Kitchen).
-- Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; `qwen2.5:3b` ≈ 2 GB; MiniLM ≈ 90 MB). Si hay un cortafuegos (OpenSnitch) que bloquee la descarga, crea una regla temporal.
+- Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; juez `qwen2.5:7b` (varios GB; en este equipo corrió en Google Colab); MiniLM ≈ 90 MB). Si hay un cortafuegos (OpenSnitch) que bloquee la descarga, crea una regla temporal.
 
 ## 4. Instalación paso a paso
 
@@ -56,7 +57,7 @@ sudo systemctl edit ollama        # añadir bajo [Service]:
 #   Environment="OLLAMA_NUM_PARALLEL=1"
 sudo systemctl restart ollama
 ollama pull llama3.2:1b
-ollama pull qwen2.5:3b            # juez de RAGAS (solo para la fase de evaluación)
+ollama pull qwen2.5:7b            # juez de RAGAS (solo fase `evaluar`; necesita ≥ 8 GB libres: aquí se usó Google Colab)
 
 # 2) PostgreSQL + pgvector (ajusta 16 a tu versión)
 sudo apt install postgresql-16 postgresql-16-pgvector
@@ -74,8 +75,9 @@ cp .env.example .env && nano .env
 python src/verificar_entorno.py
 ```
 
-> `requirements.txt` aún no tiene versiones fijadas (se escribió sin poder instalar). Tras instalar:
-> `pip freeze > requirements.lock.txt` y fija las versiones en `requirements.txt`.
+> `requirements.txt` tiene fijadas las versiones directas que se probaron (extractous 0.3.0, ragas 0.4.3, langchain 1.5.0, …) y
+> `requirements.lock.txt` es el `pip freeze` completo del entorno real (incluye librerías CUDA que instala `torch`; en una máquina
+> sin GPU basta con `pip install -r requirements.txt`).
 
 ## 5. Crear las bases y cargarlas con Pentaho
 
@@ -115,7 +117,7 @@ psql -U postgres -d supermart_dw -f sql/conteo_filas_dw.sql
 psql -U postgres -d supermart_dv -f sql/conteo_filas_dv.sql
 ```
 
-Según la lógica de PDI sobre los datos fuente, `fact_ventas` debe quedar con **474 filas** (500 leídas − 26 rechazadas por cantidad ≤ 0, que quedan en `pentaho/rechazados/`).
+Según la lógica de PDI sobre los datos fuente, `fact_ventas` debe quedar con **474 filas** (500 leídas − 26 rechazadas por cantidad ≤ 0, que quedan en `pentaho/rechazados/`). Confirmado con los conteos reales: ver `docs/evidencias_etl.md`.
 
 ## 6. Ejecutar el pipeline
 
@@ -149,6 +151,26 @@ python src/pruebas_manuales.py rag            # pregunta todo al RAG, registra y
 - `umbral` imprime la similitud máxima de cada pregunta. Si todas las que deben usar documentos superan a todas las que deben rechazarse, propone el punto medio como **candidato** (si se solapan, no propone nada: documéntalo como limitación). O3 se excluye del cálculo a propósito: su documento es relevante, así que solo puede resolverla el modelo. Pon el valor elegido en `UMBRAL_SIMILITUD` (`src/config.py`) y anota el criterio aquí.
 - `rag` deja las respuestas completas en `eval/resultados/consultas_manuales.jsonl` y un borrador de filas para `docs/bitacora_llm_asignado.md` con «Cómo se validó» en **PENDIENTE**: lo completas tú tras comprobar cada respuesta contra SQL o el documento.
 
+### Umbral de «sin información» (`UMBRAL_SIMILITUD = 0.50`)
+
+Calibrado con `python src/pruebas_manuales.py umbral`, que calcula la similitud coseno máxima (`sim_max`) de cada pregunta
+(salida cruda en `eval/resultados/umbral_calibracion.json`):
+
+| Grupo | sim_max |
+|---|---|
+| Contestables con documentos (D1–D5 y M1–M5) | de 0,543 (M3, la más baja) a 0,751 (M5) |
+| Deben rechazarse (fuera de dominio) | O4 0,666 · O2 0,649 · O1 0,455 |
+| O3 (la política es relevante, pero no trae la cifra) | 0,685 |
+| Estructuradas (E1–E5; usan SQL, no documentos) | 0,462–0,584 (no cuentan) |
+
+El script no encuentra ningún umbral que separe las contestables de las que deben rechazarse (0,543 < 0,666): **se solapan**. Se fijó
+**0,50**, por debajo de la contestable más baja, para que el umbral no descarte ninguna pregunta que sí tiene respuesta. Efecto medido
+sobre las 4 preguntas sin respuesta (`eval/resultados/respuestas_llama3.2-1b_sin_respuesta.json`): el umbral solo corta **O1**
+(6,5 s, sin llamar al LLM); **O2, O3 y O4** superan el umbral y las resuelve el propio Llama respondiendo «No tengo información
+suficiente para responder.» (unos 375–430 s cada una). Con el valor inicial 0,25 el umbral no cortaba ninguna. Los 4 casos acertaron,
+pero 3 de 4 dependen del modelo y no del umbral: es una limitación documentada (ver `docs/analisis_llm.md`). Se puede cambiar en la
+defensa con `--umbral`.
+
 ## 7. Evaluación (en fases; ver `src/evaluacion.py`)
 
 ```bash
@@ -157,9 +179,9 @@ python src/evaluacion.py generar                    # fase 1: Llama 1B responde 
 python src/evaluacion.py generar --preguntas eval/preguntas_sin_respuesta.json --sufijo _sin_respuesta
 ollama stop llama3.2:1b                             # libera la RAM antes del juez
 python src/evaluacion.py probar-juez                # prueba mínima del juez: si falla, NO seguir
-python src/evaluacion.py evaluar --entrada eval/resultados/respuestas_llama3.2-1b.json     # lento en CPU
+python src/evaluacion.py evaluar --entrada eval/resultados/respuestas_llama3.2-1b.json --juez qwen2.5:7b   # lento en CPU
 python src/evaluacion.py resumen --respuestas eval/resultados/respuestas_llama3.2-1b.json \
-       --ragas eval/resultados/ragas_llama3.2-1b__qwen2.5-3b.json --salida eval/resultados/resumen_llama3.2-1b.md
+       --ragas eval/resultados/ragas_llama3.2-1b__qwen2.5-7b.json --salida eval/resultados/resumen_llama3.2-1b.md
 ```
 
 - Cierra el navegador y otras aplicaciones al generar y al evaluar. La fase `evaluar` solo lee el archivo guardado: puede correr en otra máquina con más RAM (con `qwen2.5:7b` si tiene ≥ 8 GB libres).
@@ -193,14 +215,15 @@ Cubren: chunking, `tsquery`, RRF y fusión, enrutador (las 15 preguntas + 4 fuer
 ## 10. Estructura del repositorio
 
 ```
-README.md  requirements.txt  .env.example  .gitignore
-docs/      bitacora_ia.md  manual_usuario.md  analisis_llm.md  guia_defensa.md  evidencias_etl.md
+README.md  requirements.txt  requirements.lock.txt  .env.example  .gitignore
+docs/      bitacora_ia.md  bitacora_llm_asignado.md  manual_usuario.md  analisis_llm.md  guia_defensa.md  evidencias_etl.md
 pentaho/   Trabajos/ Transformaciones/ datos/ rechazados/
 sql/       SupermartDW.sql SupermartDV.sql Gobernanza_supermart_dv.sql init_pgvector.sql
            consultas_estructuradas.sql conteo_filas_dw.sql conteo_filas_dv.sql
 data/documentos/   contratos/ fichas_tecnicas/ manuales/ politicas/   (originales, no modificar)
-src/       config.py texto.py consultas.py enrutador.py ingesta.py recuperacion.py rag.py evaluacion.py verificar_entorno.py
-eval/      preguntas.json preguntas_sin_respuesta.json resultados/
+src/       config.py texto.py consultas.py enrutador.py ingesta.py recuperacion.py rag.py evaluacion.py
+           pruebas_manuales.py compat_ragas.py verificar_entorno.py
+eval/      preguntas.json preguntas_sin_respuesta.json consultas_recuperacion.json resultados/
 tests/
 ```
 
@@ -211,6 +234,8 @@ tests/
 - La edad y el rango de edad de `dim_cliente` se calculan con la fecha de la carga (PDI usa la fecha actual), así que cambian con el tiempo.
 - MiniLM está entrenado sobre todo en inglés; con documentos en español rinde peor. El modelo multilingüe es un experimento extra (sección 8).
 - Un modelo de 1B puede ignorar el contexto y alucinar aunque el prompt sea estricto: es parte del análisis (`docs/analisis_llm.md`), que se redacta **con resultados reales**.
+- **Tiempos y RAM medidos en una laptop con ~0,7 GB de RAM disponible en reposo** (`ram_disponible_reposo_mb` en `respuestas_llama3.2-1b.json`): Llama 3.2 1B tardó de media ~384 s por pregunta (~1 token/s). Con esa presión de memoria el sistema paginó y la RAM de Ollama que mide `evaluacion.py` (suma del RSS de los procesos `ollama`) salió de solo 19–37 MB, un valor que no representa el consumo real del modelo: contrástalo con `ollama ps` y `htop` antes de citarlo (ver `docs/analisis_llm.md`).
+- El umbral de similitud no separa las preguntas fuera de dominio de las contestables (sección 6, «Umbral de “sin información”»): las preguntas sin respuesta O2, O3 y O4 las resuelve el modelo, no el umbral.
 
 ## 12. Subir a GitHub
 
@@ -219,8 +244,16 @@ git remote add origin git@github.com:USUARIO/supermart_rag.git
 git push -u origin main
 ```
 
-`.env`, entornos virtuales, `CLAUDE.md` y `.claude/` están en `.gitignore`. Los commits actuales usan un autor genérico: para ponerte como autor
-`git rebase -r --root --exec 'git commit --amend --reset-author --no-edit'` (tras `git config user.name/user.email`).
+`.env`, entornos virtuales, `CLAUDE.md` y `.claude/` están en `.gitignore`. Los commits usan un autor genérico (`Equipo 1 - Sistemas de Informacion`).
+Para poner el autor real **antes del primer `git push`** (esto reescribe la historia, así que no lo hagas después de publicarla) y **conservando las fechas originales**:
+
+```bash
+git config user.name "Tu Nombre" && git config user.email "tu_correo@ejemplo.com"
+git rebase -r --root --exec 'git commit --amend --no-edit --author="Tu Nombre <tu_correo@ejemplo.com>"'
+git log --format='%h %an <%ae> %ad' --date=short     # comprobar
+```
+
+(No uses `--reset-author`: pondría la fecha de hoy a todos los commits.)
 
 ## 13. Reproducibilidad
 
