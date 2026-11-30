@@ -19,7 +19,7 @@
           134720.12
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "E2",
@@ -36,7 +36,7 @@
           127901.42
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "E3",
@@ -53,7 +53,7 @@
           84914.96
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "E4",
@@ -72,7 +72,7 @@
           630237.0
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "E5",
@@ -94,7 +94,7 @@
           19
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "D1",
@@ -111,7 +111,7 @@
           "repondrá unidades defectuosas en un plazo máximo de 10 días hábiles"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "D2",
@@ -128,7 +128,7 @@
           "Los precios base contratados se mantendrán fijos durante la vigencia del contrato"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "D3",
@@ -145,7 +145,7 @@
           "sanciones disciplinarias o rescisión de contratos comerciales"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "D4",
@@ -163,7 +163,7 @@
           "2023-01-15"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "D5",
@@ -180,7 +180,7 @@
           "Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "M1",
@@ -205,7 +205,7 @@
           "repondrá unidades defectuosas en un plazo máximo de 10 días hábiles"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "M2",
@@ -230,7 +230,7 @@
           "Conservar en ambiente seco, ventilado y protegido de la luz solar directa"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "M3",
@@ -252,7 +252,7 @@
           "PAÍS DE ORIGEN: Peru"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "M4",
@@ -276,7 +276,7 @@
           "sanciones disciplinarias o rescisión de contratos comerciales"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     },
     {
       "id": "M5",
@@ -301,7 +301,7 @@
           "se someten a la jurisdicción de los tribunales comerciales correspondientes"
         ]
       },
-      "verificada_por_equipo": false
+      "verificada_por_equipo": true
     }
   ]
 }

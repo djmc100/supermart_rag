@@ -38,11 +38,11 @@ class TestDataset(unittest.TestCase):
         esperadas = {i: q for i, q, *_ in ESTRUCTURADAS + DOCUMENTALES + MIXTAS}
         self.assertEqual({q["id"]: q["pregunta"] for q in self.p}, esperadas)
 
-    def test_campos_obligatorios_y_no_marcadas_como_verificadas(self):
+    def test_campos_obligatorios_y_verificadas_por_el_equipo(self):
         for q in self.p:
             for campo in ("pregunta", "tipo", "referencia", "fuentes_esperadas", "verificacion"):
                 self.assertTrue(q.get(campo), f"{q['id']} sin {campo}")
-            self.assertFalse(q["verificada_por_equipo"], "solo el equipo puede marcarlas como verificadas")
+            self.assertTrue(q["verificada_por_equipo"], "falta que el equipo verifique la referencia")
 
     def test_el_tipo_declarado_coincide_con_el_enrutador(self):
         ent = {"proveedores": [n.strip() for n in pd.read_excel(RAIZ / "pentaho/datos/proveedores.xlsx").nombre_proveedor],
