@@ -80,14 +80,14 @@ class TestFlujo(unittest.TestCase):
     def test_documental_sobre_umbral_usa_chunks_y_umbral_es_configurable(self):
         s = sistema()
         with mock.patch.object(rag, "generar", return_value=("10 días hábiles.", 0.3, {})), \
-             mock.patch.object(rag.recuperacion, "buscar", return_value={"resultados": chunks(), "sim_max": 0.40}):
+             mock.patch.object(rag.recuperacion, "buscar", return_value={"resultados": chunks(), "sim_max": 0.60}):
             r = s.responder("¿Cuál es el plazo de reposición según el contrato de Molinos del Sur?")
         self.assertEqual((r["tipo"], r["consulta_sql"]), ("documental", None))
         self.assertEqual(len(r["fuentes"]), 2)
         self.assertEqual(r["fuentes"][0], "[Contrato_Proveedor_8_Molinos_del_Sur.pdf, fragmento 1]")
-        s2 = sistema(rag.Opciones(umbral=0.5))     # con umbral más alto, la misma búsqueda ya no basta
+        s2 = sistema(rag.Opciones(umbral=0.7))     # con umbral más alto, la misma búsqueda ya no basta
         with mock.patch.object(rag, "generar") as g, \
-             mock.patch.object(rag.recuperacion, "buscar", return_value={"resultados": chunks(), "sim_max": 0.40}):
+             mock.patch.object(rag.recuperacion, "buscar", return_value={"resultados": chunks(), "sim_max": 0.60}):
             self.assertTrue(s2.responder("¿Cuál es el plazo de reposición según el contrato?")["sin_info_por_umbral"])
         g.assert_not_called()
 

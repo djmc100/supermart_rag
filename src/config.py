@@ -50,9 +50,9 @@ TOP_K = 5
 CANDIDATOS = 20          # cuántos chunks pide cada búsqueda antes de fusionar con RRF
 EF_SEARCH = 40           # precisión/velocidad del índice HNSW
 RRF_K = 60
-# Similitud coseno mínima para considerar que hay información. VALOR INICIAL SIN CALIBRAR:
-# hay que ajustarlo con preguntas fuera del dominio (ver README, sección "Calibrar el umbral").
-UMBRAL_SIMILITUD = 0.25
+# Similitud coseno mínima para considerar que hay información. Calibrado con
+# `python src/pruebas_manuales.py umbral` (ver README, sección "Umbral de «sin información»").
+UMBRAL_SIMILITUD = 0.50 # calibrado con pruebas_manuales.py umbral (ver README)
 
 MENSAJE_SIN_INFO = "No tengo información suficiente para responder."
 
