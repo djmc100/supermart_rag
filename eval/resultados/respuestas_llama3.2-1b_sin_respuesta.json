@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "fecha": "2026-11-26T19:22:17",
+    "modelo_llm": "llama3.2:1b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k": 5,
+    "ef_search": 40,
+    "umbral": 0.5,
+    "modelo_embeddings": "sentence-transformers/all-MiniLM-L6-v2",
+    "prompt_sistema": "Eres un asistente de SuperMart. Responde SOLO con la información del CONTEXTO.\nSi el contexto no contiene la respuesta, responde exactamente: 'No tengo información suficiente para responder.'\nCita las fuentes al final con el formato [documento, fragmento N].\nResponde en español, en máximo 4 oraciones.",
+    "archivo_preguntas": "eval/preguntas_sin_respuesta.json",
+    "ram_ollama_reposo_mb": 36.86328125,
+    "ram_disponible_reposo_mb": 754.1640625
+  },
+  "resumen": {
+    "global": {
+      "n": 4,
+      "t_total_s": 303.84813174025004,
+      "t_generacion_s": 300.39287919374993,
+      "t_recuperacion_s": 3.4509426295000196,
+      "ram_pico_ollama_mb": 29.23828125
+    },
+    "sin_respuesta": {
+      "n": 4,
+      "t_total_s": 303.84813174025004,
+      "t_generacion_s": 300.39287919374993,
+      "t_recuperacion_s": 3.4509426295000196,
+      "ram_pico_ollama_mb": 29.23828125
+    }
+  },
+  "items": [
+    {
+      "fecha": "2026-11-26T19:02:07",
+      "pregunta": "¿Cuál es la capital de Francia?",
+      "tipo": "sin_respuesta",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.45525602863001935,
+      "umbral": 0.5,
+      "contextos": [],
+      "fuentes": [],
+      "t_recuperacion_s": 6.537920342999996,
+      "t_generacion_s": 0.0,
+      "ollama": {},
+      "respuesta_modelo": null,
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": true,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 6.538079160000052,
+      "id": "O1",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "ram_pico_ollama_mb": 36.86328125,
+      "ram_disponible_min_mb": 754.45703125
+    },
+    {
+      "fecha": "2026-11-26T19:02:07",
+      "pregunta": "¿Cuántos empleados trabajan en SuperMart?",
+      "tipo": "sin_respuesta",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.6489138007164001,
+      "umbral": 0.5,
+      "contextos": [
+        "IMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máxi",
+        "BJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Hogar).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí",
+        "ETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Juguete).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Descuentos y Promociones (Ref: POL-001)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Descuentos y Promociones.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de for",
+        "tro en el sistema central de SuperMart.\nPaso 3: Validar con la supervisión de turno.\nPaso 4: Ejecución y archivo del comprobante correspondiente."
+      ],
+      "fuentes": [
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 2]",
+        "[Contrato_Proveedor_13_Muebles__Confort.pdf, fragmento 2]",
+        "[Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 2]",
+        "[politica_interna_001.pdf, fragmento 1]",
+        "[manual_procedimiento_010.docx, fragmento 2]"
+      ],
+      "t_recuperacion_s": 0.2920807960000502,
+      "t_generacion_s": 404.986195446,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.048781535,
+        "generacion_ollama_s": 10.755806,
+        "tokens_por_s": 0.8367573755049134
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 405.279823288,
+      "id": "O2",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "ram_pico_ollama_mb": 36.99609375,
+      "ram_disponible_min_mb": 675.39453125
+    },
+    {
+      "fecha": "2026-11-26T19:08:59",
+      "pregunta": "¿Qué porcentaje máximo de descuento permite la Política de Descuentos y Promociones?",
+      "tipo": "sin_respuesta",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.6849475878539626,
+      "umbral": 0.5,
+      "contextos": [
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Descuentos y Promociones (Ref: POL-001)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Descuentos y Promociones.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de for",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Privacidad de Datos (Ref: POL-003)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Privacidad de Datos.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual p",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Compras Sustentables (Ref: POL-007)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Compras Sustentables.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Devolución de Dinero (Ref: POL-006)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Devolución de Dinero.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Aceptación de Proveedores (Ref: POL-005)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Aceptación de Proveedores.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de f"
+      ],
+      "fuentes": [
+        "[politica_interna_001.pdf, fragmento 1]",
+        "[politica_interna_003.pdf, fragmento 1]",
+        "[politica_interna_007.pdf, fragmento 1]",
+        "[politica_interna_006.pdf, fragmento 1]",
+        "[politica_interna_005.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 6.747788941999943,
+      "t_generacion_s": 369.06240392799987,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.067860205,
+        "generacion_ollama_s": 9.797048,
+        "tokens_por_s": 0.9186440650285678
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 375.8255587230001,
+      "id": "O3",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "ram_pico_ollama_mb": 21.17578125,
+      "ram_disponible_min_mb": 1253.2265625
+    },
+    {
+      "fecha": "2026-11-26T19:15:09",
+      "pregunta": "¿Cuál será el precio de la acción de SuperMart mañana?",
+      "tipo": "sin_respuesta",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.6664133270506065,
+      "umbral": 0.5,
+      "contextos": [
+        "ETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Juguete).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí",
+        "IMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máxi",
+        "El PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Lácteo).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 días há",
+        "BJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Hogar).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí",
+        "ERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Lácteo, Lacteo).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo"
+      ],
+      "fuentes": [
+        "[Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 2]",
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 2]",
+        "[Contrato_Proveedor_1_Lácteos_del_Valle.pdf, fragmento 2]",
+        "[Contrato_Proveedor_13_Muebles__Confort.pdf, fragmento 2]",
+        "[Contrato_Proveedor_3_Quesería_San_Juan.pdf, fragmento 2]"
+      ],
+      "t_recuperacion_s": 0.2259804370000893,
+      "t_generacion_s": 427.52291740099986,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.004684111,
+        "generacion_ollama_s": 10.002296,
+        "tokens_por_s": 0.8997934074336533
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 427.74906579000003,
+      "id": "O4",
+      "referencia": null,
+      "esperado_sin_info": true,
+      "ram_pico_ollama_mb": 21.91796875,
+      "ram_disponible_min_mb": 1030.140625
+    }
+  ]
+}

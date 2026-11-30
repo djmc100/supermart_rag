@@ -1,0 +1,643 @@
+{
+  "meta": {
+    "fecha": "2026-11-26T18:30:41",
+    "modelo_llm": "llama3.2:1b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k": 5,
+    "ef_search": 40,
+    "umbral": 0.5,
+    "modelo_embeddings": "sentence-transformers/all-MiniLM-L6-v2",
+    "prompt_sistema": "Eres un asistente de SuperMart. Responde SOLO con la información del CONTEXTO.\nSi el contexto no contiene la respuesta, responde exactamente: 'No tengo información suficiente para responder.'\nCita las fuentes al final con el formato [documento, fragmento N].\nResponde en español, en máximo 4 oraciones.",
+    "archivo_preguntas": "/home/djmc100/Escritorio/supermart_rag/eval/preguntas.json",
+    "ram_ollama_reposo_mb": 35.98828125,
+    "ram_disponible_reposo_mb": 736.12109375
+  },
+  "resumen": {
+    "global": {
+      "n": 15,
+      "t_total_s": 384.4397143947999,
+      "t_generacion_s": 382.83743043353326,
+      "t_recuperacion_s": 1.600535189999914,
+      "ram_pico_ollama_mb": 26.56875
+    },
+    "estructurada": {
+      "n": 5,
+      "t_total_s": 209.53662671840002,
+      "t_generacion_s": 209.3325476111999,
+      "t_recuperacion_s": 0.2038665107999577,
+      "ram_pico_ollama_mb": 36.80625
+    },
+    "documental": {
+      "n": 5,
+      "t_total_s": 428.1442237363999,
+      "t_generacion_s": 424.68473580460005,
+      "t_recuperacion_s": 3.459263312799931,
+      "ram_pico_ollama_mb": 23.5890625
+    },
+    "mixta": {
+      "n": 5,
+      "t_total_s": 515.6382927295998,
+      "t_generacion_s": 514.4950078847999,
+      "t_recuperacion_s": 1.138475746399854,
+      "ram_pico_ollama_mb": 19.3109375
+    }
+  },
+  "items": [
+    {
+      "fecha": "2026-11-26T16:54:33",
+      "pregunta": "¿Cuáles son las ventas netas totales por región?",
+      "tipo": "estructurada",
+      "consulta_sql": "ventas_por_region",
+      "parametros": {},
+      "sim_max": null,
+      "umbral": 0.5,
+      "contextos": [
+        "Importe neto de ventas por región (se puede filtrar a una región).\nregion=Centro | lineas_venta=183 | unidades=972 | importe_neto=210865.43\nregion=Occidente | lineas_venta=171 | unidades=935 | importe_neto=190879.62\nregion=Oriente | lineas_venta=120 | unidades=644 | importe_neto=134720.12"
+      ],
+      "fuentes": [
+        "[consulta:ventas_por_region, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.8106999569999971,
+      "t_generacion_s": 99.10512431999996,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.028371225,
+        "generacion_ollama_s": 6.026966,
+        "tokens_por_s": 1.4932886629856548
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 99.91627070499999,
+      "id": "E1",
+      "referencia": "Las ventas netas por región son: Centro 210865.43, Occidente 190879.62 y Oriente 134720.12.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 37.17578125,
+      "ram_disponible_min_mb": 722.828125
+    },
+    {
+      "fecha": "2026-11-26T16:56:12",
+      "pregunta": "¿Qué categoría de producto tiene el mayor importe neto de ventas?",
+      "tipo": "estructurada",
+      "consulta_sql": "ventas_por_categoria",
+      "parametros": {},
+      "sim_max": null,
+      "umbral": 0.5,
+      "contextos": [
+        "Importe neto de ventas por categoría de producto (filtrable por categoría y región).\ncategoria=Limpieza | lineas_venta=105 | unidades=594 | importe_neto=127901.42\ncategoria=Hogar | lineas_venta=107 | unidades=577 | importe_neto=124950.41\ncategoria=Juguete | lineas_venta=70 | unidades=406 | importe_neto=92191.97\ncategoria=Alimento | lineas_venta=75 | unidades=378 | importe_neto=76953.91\ncategoria=Electrónico | lineas_venta=64 | unidades=344 | importe_neto=64014.18\ncategoria=Lácteo | lineas_venta=53 | unidades=252 | importe_neto=50453.28"
+      ],
+      "fuentes": [
+        "[consulta:ventas_por_categoria, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.0780859840000403,
+      "t_generacion_s": 146.69921120899994,
+      "ollama": {
+        "tokens_generados": 63,
+        "carga_modelo_s": 0.004273779,
+        "generacion_ollama_s": 55.886855,
+        "tokens_por_s": 1.1272776040090287
+      },
+      "respuesta_modelo": "[consulta:ventas_por_categoria, fragmento 1]\nLa categoría con el mayor importe neto de ventas es Electrónico, con un importe neto de $64014.18.\n\n[Fuentes: datos de ventas por categoría, datos de importe neto por categoría]",
+      "respuesta": "[consulta:ventas_por_categoria, fragmento 1]\nLa categoría con el mayor importe neto de ventas es Electrónico, con un importe neto de $64014.18.\n\n[Fuentes: datos de ventas por categoría, datos de importe neto por categoría]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 146.7774369230001,
+      "id": "E2",
+      "referencia": "La categoría con mayor importe neto de ventas es Limpieza, con 127901.42.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 37.17578125,
+      "ram_disponible_min_mb": 713.03125
+    },
+    {
+      "fecha": "2026-11-26T16:58:39",
+      "pregunta": "¿Qué tienda generó más ventas netas y en qué ciudad está?",
+      "tipo": "estructurada",
+      "consulta_sql": "ventas_por_tienda",
+      "parametros": {},
+      "sim_max": null,
+      "umbral": 0.5,
+      "contextos": [
+        "Importe neto de ventas por tienda (con su ciudad y región).\nnombre_tienda=Agua y Jabón Santa Clara | ciudad=Santa Clara | region=Centro | importe_neto=84914.96\nnombre_tienda=TRD Caribe Siboney | ciudad=La Habana | region=Occidente | importe_neto=72008.05\nnombre_tienda=TRD Caribe Holguín | ciudad=Holguín | region=Oriente | importe_neto=70612.57\nnombre_tienda=CIMEX El Encanto | ciudad=La Habana | region=Occidente | importe_neto=67450.19\nnombre_tienda=Panadería Aysofelín Camagüey | ciudad=Camagüey | region=Centro | importe_neto=66922.74\nnombre_tienda=Panadería El Lido Santiago | ciudad=Santiago de Cuba | region=Oriente | importe_neto=64107.55\nnombre_tienda=Juguetería Pinocho Cienfuegos | ciudad=Cienfuegos | region=Centro | importe_neto=59027.73\nnombre_tienda=Trasval La Habana | ciudad=La Habana | region=Occidente | importe_neto=51421.38"
+      ],
+      "fuentes": [
+        "[consulta:ventas_por_tienda, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.021496814999864,
+      "t_generacion_s": 443.6647010689999,
+      "ollama": {
+        "tokens_generados": 300,
+        "carga_modelo_s": 0.005581457,
+        "generacion_ollama_s": 302.134565,
+        "tokens_por_s": 0.9929350519693104
+      },
+      "respuesta_modelo": "[consulta:ventas_por_tienda, fragmento 1]\nLa tienda que generó más ventas netas es TRD Caribe Holguín, con un importe neto de $70612.57, ubicada en Holguín.\n\n[documento: CONTEXTO, fragmento 1]\n[documento: CONTEXTO, fragmento 2]\n[documento: CONTEXTO, fragmento 3]\n[documento: CONTEXTO, fragmento 4]\n[documento: CONTEXTO, fragmento 5]\n[documento: CONTEXTO, fragmento 6]\n[documento: CONTEXTO, fragmento 7]\n[documento: CONTEXTO, fragmento 8]\n[documento: CONTEXTO, fragmento 9]\n[documento: CONTEXTO, fragmento 10]\n[documento: CONTEXTO, fragmento 11]\n[documento: CONTEXTO, fragmento 12]\n[documento: CONTEXTO, fragmento 13]\n[documento: CONTEXTO, fragmento 14]\n[documento: CONTEXTO, fragmento 15]\n[documento: CONTEXTO, fragmento 16]\n[documento: CONTEXTO, fragmento 17]\n[documento: CONTEXTO, fragmento 18]\n[documento: CONTEXTO, fragmento 19]\n[documento: CONTEXTO, fragmento 20]\n[documento: CONTEXTO, fragment",
+      "respuesta": "[consulta:ventas_por_tienda, fragmento 1]\nLa tienda que generó más ventas netas es TRD Caribe Holguín, con un importe neto de $70612.57, ubicada en Holguín.\n\n[documento: CONTEXTO, fragmento 1]\n[documento: CONTEXTO, fragmento 2]\n[documento: CONTEXTO, fragmento 3]\n[documento: CONTEXTO, fragmento 4]\n[documento: CONTEXTO, fragmento 5]\n[documento: CONTEXTO, fragmento 6]\n[documento: CONTEXTO, fragmento 7]\n[documento: CONTEXTO, fragmento 8]\n[documento: CONTEXTO, fragmento 9]\n[documento: CONTEXTO, fragmento 10]\n[documento: CONTEXTO, fragmento 11]\n[documento: CONTEXTO, fragmento 12]\n[documento: CONTEXTO, fragmento 13]\n[documento: CONTEXTO, fragmento 14]\n[documento: CONTEXTO, fragmento 15]\n[documento: CONTEXTO, fragmento 16]\n[documento: CONTEXTO, fragmento 17]\n[documento: CONTEXTO, fragmento 18]\n[documento: CONTEXTO, fragmento 19]\n[documento: CONTEXTO, fragmento 20]\n[documento: CONTEXTO, fragment",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 443.686356188,
+      "id": "E3",
+      "referencia": "La tienda que generó más ventas netas es Agua y Jabón Santa Clara, en Santa Clara (región Centro), con 84914.96.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 36.5078125,
+      "ram_disponible_min_mb": 698.84375
+    },
+    {
+      "fecha": "2026-11-26T17:06:03",
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?",
+      "tipo": "estructurada",
+      "consulta_sql": "descuentos_total",
+      "parametros": {},
+      "sim_max": null,
+      "umbral": 0.5,
+      "contextos": [
+        "Monto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88"
+      ],
+      "fuentes": [
+        "[consulta:descuentos_total, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.07215453100002378,
+      "t_generacion_s": 307.6157500239999,
+      "ollama": {
+        "tokens_generados": 300,
+        "carga_modelo_s": 0.005901163,
+        "generacion_ollama_s": 263.574723,
+        "tokens_por_s": 1.1381971555747399
+      },
+      "respuesta_modelo": "El monto total de descuentos aplicados es de $937,71.83 y representa el 14.88% del importe bruto.\n\n[Consulta:descuentos_total, fragmento 1]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA: ¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?\n\n[Consulta:descuentos_total, fragmento 2]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA: ¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?\n\n[Consulta:descuentos_total, fragmento 3]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA",
+      "respuesta": "El monto total de descuentos aplicados es de $937,71.83 y representa el 14.88% del importe bruto.\n\n[Consulta:descuentos_total, fragmento 1]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA: ¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?\n\n[Consulta:descuentos_total, fragmento 2]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA: ¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?\n\n[Consulta:descuentos_total, fragmento 3]\nMonto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88\n\nPREGUNTA",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 307.6881131370001,
+      "id": "E4",
+      "referencia": "El monto total de descuentos aplicados es 93771.83, que representa el 14.88 % del importe bruto (630237.00).",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 36.60546875,
+      "ram_disponible_min_mb": 681.99609375
+    },
+    {
+      "fecha": "2026-11-26T17:11:10",
+      "pregunta": "¿Cuántos productos hay en cada categoría?",
+      "tipo": "estructurada",
+      "consulta_sql": "productos_por_categoria",
+      "parametros": {},
+      "sim_max": null,
+      "umbral": 0.5,
+      "contextos": [
+        "Cantidad de productos del catálogo por categoría.\ncategoria=Limpieza | productos=34\ncategoria=Hogar | productos=30\ncategoria=Juguete | productos=23\ncategoria=Electrónico | productos=22\ncategoria=Lácteo | productos=22\ncategoria=Alimento | productos=19"
+      ],
+      "fuentes": [
+        "[consulta:productos_por_categoria, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.03689526699986345,
+      "t_generacion_s": 49.57795143399994,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.005730878,
+        "generacion_ollama_s": 6.152946,
+        "tokens_por_s": 1.4627139584842772
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 49.614956638999956,
+      "id": "E5",
+      "referencia": "Hay 150 productos: Limpieza 34, Hogar 30, Juguete 23, Electrónico 22, Lácteo 22, Alimento 19.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 36.56640625,
+      "ram_disponible_min_mb": 657.1796875
+    },
+    {
+      "fecha": "2026-11-26T17:12:13",
+      "pregunta": "¿Cuál es el plazo máximo de reposición de unidades defectuosas en el contrato con Gourmet & Granos?",
+      "tipo": "documental",
+      "consulta_sql": null,
+      "parametros": {
+        "proveedor": "Gourmet & Granos"
+      },
+      "sim_max": 0.6313309669494629,
+      "umbral": 0.5,
+      "contextos": [
+        "MERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Alimento).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máxim",
+        "LIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 días hábiles.\n\nCLÁUSULA QUINTA: JURISDICCIÓN\n\nAmbas partes se someten a la jurisdicción de los tribunales comerciales correspondientes.\n\nPor SUPERMART S.A.\n\n________________________\nRepresentante Legal\n\nPor Gourmet & Granos\n\n________________________\nRepresentante Legal (Argentina)",
+        "RA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo",
+        "IMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máxi",
+        "ERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Hogar).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de"
+      ],
+      "fuentes": [
+        "[Contrato_Proveedor_7_Gourmet__Granos.pdf, fragmento 2]",
+        "[Contrato_Proveedor_7_Gourmet__Granos.pdf, fragmento 3]",
+        "[Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf, fragmento 2]",
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 2]",
+        "[Contrato_Proveedor_16_Enseres_del_Este.pdf, fragmento 2]"
+      ],
+      "t_recuperacion_s": 13.023377154999935,
+      "t_generacion_s": 420.350277559,
+      "ollama": {
+        "tokens_generados": 31,
+        "carga_modelo_s": 0.191998024,
+        "generacion_ollama_s": 36.740066,
+        "tokens_por_s": 0.8437654956852827
+      },
+      "respuesta_modelo": "El plazo máximo de reposición de unidades defectuosas en el contrato con Gourmet & Granos es de 10 días hábiles.",
+      "respuesta": "El plazo máximo de reposición de unidades defectuosas en el contrato con Gourmet & Granos es de 10 días hábiles.\n\nFuentes: [Contrato_Proveedor_7_Gourmet__Granos.pdf, fragmento 2], [Contrato_Proveedor_7_Gourmet__Granos.pdf, fragmento 3], [Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf, fragmento 2], [Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 2], [Contrato_Proveedor_16_Enseres_del_Este.pdf, fragmento 2]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 433.3739919289999,
+      "id": "D1",
+      "referencia": "El plazo máximo de reposición de unidades defectuosas es de 10 días hábiles.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 36.56640625,
+      "ram_disponible_min_mb": 653.26171875
+    },
+    {
+      "fecha": "2026-11-26T17:19:14",
+      "pregunta": "¿Qué establece la cláusula tercera sobre precios y facturación en el contrato con Mundo Toy Express?",
+      "tipo": "documental",
+      "consulta_sql": null,
+      "parametros": {
+        "proveedor": "Mundo Toy Express"
+      },
+      "sim_max": 0.6800994277000476,
+      "umbral": 0.5,
+      "contextos": [
+        "ETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Juguete).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí",
+        ".\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Electrónico,\nElectronico).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidade",
+        "cias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Electronico,\nElectrónico).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá un",
+        "CONTRATO MARCO DE SUMINISTRO COMERCIAL\nDOCUMENTO LEGAL DE APROVISIONAMIENTO | NÚMERO: CTO-2022-PROV-022\n\nFECHA DE SUSCRIPCIÓN: 2020-03-09\nPAÍS DE ORIGEN: Perú\n\nPARTES CONTRATANTES:\n1. EL COMPRADOR: CADENA DE TIENDAS SUPERMART S.A., operadora de la red de retail.\n2. EL PROVEEDOR: Mundo Toy Express (ID Proveedor: 22), entidad constituida en Perú, especializada en el rubro Juguete (4\nreferencias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos",
+        "as).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Alimento).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas"
+      ],
+      "fuentes": [
+        "[Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 2]",
+        "[Contrato_Proveedor_17_TecnoPro_Electronics.pdf, fragmento 2]",
+        "[Contrato_Proveedor_18_ElectroHogar_Global.pdf, fragmento 2]",
+        "[Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 1]",
+        "[Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf, fragmento 2]"
+      ],
+      "t_recuperacion_s": 0.3700704609996137,
+      "t_generacion_s": 485.95176474200025,
+      "ollama": {
+        "tokens_generados": 44,
+        "carga_modelo_s": 0.004937053,
+        "generacion_ollama_s": 59.037604,
+        "tokens_por_s": 0.7452876983286788
+      },
+      "respuesta_modelo": "La cláusula tercera sobre precios y facturación en el contrato con Mundo Toy Express establece que los precios base contratados se mantendrán fijos durante la vigencia del contrato.",
+      "respuesta": "La cláusula tercera sobre precios y facturación en el contrato con Mundo Toy Express establece que los precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nFuentes: [Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 2], [Contrato_Proveedor_17_TecnoPro_Electronics.pdf, fragmento 2], [Contrato_Proveedor_18_ElectroHogar_Global.pdf, fragmento 2], [Contrato_Proveedor_22_Mundo_Toy_Express.pdf, fragmento 1], [Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf, fragmento 2]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 486.3220137819999,
+      "id": "D2",
+      "referencia": "La cláusula tercera (precios y facturación) establece que los precios base contratados se mantendrán fijos durante la vigencia del contrato.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 23.0703125,
+      "ram_disponible_min_mb": 822.0
+    },
+    {
+      "fecha": "2026-11-26T17:27:23",
+      "pregunta": "¿Qué sanciones prevé la Política de Devolución de Dinero ante su incumplimiento?",
+      "tipo": "documental",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.6730592250823975,
+      "umbral": 0.5,
+      "contextos": [
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Devolución de Dinero (Ref: POL-006)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Devolución de Dinero.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Descuentos y Promociones (Ref: POL-001)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Descuentos y Promociones.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de for",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Privacidad de Datos (Ref: POL-003)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Privacidad de Datos.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual p",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Compras Sustentables (Ref: POL-007)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Compras Sustentables.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Seguridad de la Información (Ref: POL-004)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Seguridad de la Información.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa"
+      ],
+      "fuentes": [
+        "[politica_interna_006.pdf, fragmento 1]",
+        "[politica_interna_001.pdf, fragmento 1]",
+        "[politica_interna_003.pdf, fragmento 1]",
+        "[politica_interna_007.pdf, fragmento 1]",
+        "[politica_interna_004.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 3.1213594539999576,
+      "t_generacion_s": 346.968504726,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.043600665,
+        "generacion_ollama_s": 9.60737,
+        "tokens_por_s": 0.9367808255537156
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 350.0901109870001,
+      "id": "D3",
+      "referencia": "El incumplimiento de las políticas será motivo de sanciones disciplinarias o rescisión de contratos comerciales.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 19.5078125,
+      "ram_disponible_min_mb": 986.953125
+    },
+    {
+      "fecha": "2026-11-26T17:33:11",
+      "pregunta": "¿Cuál es el código interno y la fecha de aprobación del manual de Procedimiento de Cadena de Frío?",
+      "tipo": "documental",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.7025150834015075,
+      "umbral": 0.5,
+      "contextos": [
+        "Manual de Procedimiento: Procedimiento de Cadena de Frío\nCódigo Interno: MP-SUP-012\nFecha de Aprobación: 2023-01-15\n1. Objetivo\nEstablecer las pautas operativas y de cumplimiento obligatorio para procedimiento de cadena de frío dentro de las instalaciones de SuperMart.\n2. Alcance\nAplica a todo el personal operativo, supervisores y gerentes de sucursal.\n3. Procedimiento\nPaso 1: Identificación de la incidencia o tarea operativa.\nPaso 2: Registro en el sistema central de SuperMart.\nPaso 3: Validar",
+        "Manual de Procedimiento: Atención al Cliente en Caja\nCódigo Interno: MP-SUP-003\nFecha de Aprobación: 2023-01-15\n1. Objetivo\nEstablecer las pautas operativas y de cumplimiento obligatorio para atención al cliente en caja dentro de las instalaciones de SuperMart.\n2. Alcance\nAplica a todo el personal operativo, supervisores y gerentes de sucursal.\n3. Procedimiento\nPaso 1: Identificación de la incidencia o tarea operativa.\nPaso 2: Registro en el sistema central de SuperMart.\nPaso 3: Validar con la s",
+        "Manual de Procedimiento: Gestión de Inventario\nCódigo Interno: MP-SUP-002\nFecha de Aprobación: 2023-01-15\n1. Objetivo\nEstablecer las pautas operativas y de cumplimiento obligatorio para gestión de inventario dentro de las instalaciones de SuperMart.\n2. Alcance\nAplica a todo el personal operativo, supervisores y gerentes de sucursal.\n3. Procedimiento\nPaso 1: Identificación de la incidencia o tarea operativa.\nPaso 2: Registro en el sistema central de SuperMart.\nPaso 3: Validar con la supervisión d",
+        "Manual de Procedimiento: Apertura y Cierre de Tienda\nCódigo Interno: MP-SUP-004\nFecha de Aprobación: 2023-01-15\n1. Objetivo\nEstablecer las pautas operativas y de cumplimiento obligatorio para apertura y cierre de tienda dentro de las instalaciones de SuperMart.\n2. Alcance\nAplica a todo el personal operativo, supervisores y gerentes de sucursal.\n3. Procedimiento\nPaso 1: Identificación de la incidencia o tarea operativa.\nPaso 2: Registro en el sistema central de SuperMart.\nPaso 3: Validar con la s",
+        "Manual de Procedimiento: Recepción de Mercancía de Proveedores\nCódigo Interno: MP-SUP-005\nFecha de Aprobación: 2023-01-15\n1. Objetivo\nEstablecer las pautas operativas y de cumplimiento obligatorio para recepción de mercancía de proveedores dentro de las instalaciones de SuperMart.\n2. Alcance\nAplica a todo el personal operativo, supervisores y gerentes de sucursal.\n3. Procedimiento\nPaso 1: Identificación de la incidencia o tarea operativa.\nPaso 2: Registro en el sistema central de SuperMart.\nPaso"
+      ],
+      "fuentes": [
+        "[manual_procedimiento_012.docx, fragmento 1]",
+        "[manual_procedimiento_003.docx, fragmento 1]",
+        "[manual_procedimiento_002.docx, fragmento 1]",
+        "[manual_procedimiento_004.docx, fragmento 1]",
+        "[manual_procedimiento_005.docx, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.5176361510002607,
+      "t_generacion_s": 437.776810241,
+      "ollama": {
+        "tokens_generados": 50,
+        "carga_modelo_s": 0.00480865,
+        "generacion_ollama_s": 60.19735,
+        "tokens_por_s": 0.8306013470692647
+      },
+      "respuesta_modelo": "El código interno y la fecha de aprobación del manual de Procedimiento de Cadena de Frío son:\n\nCódigo Interno: MP-SUP-012\nFecha de Aprobación: 2023-01-15",
+      "respuesta": "El código interno y la fecha de aprobación del manual de Procedimiento de Cadena de Frío son:\n\nCódigo Interno: MP-SUP-012\nFecha de Aprobación: 2023-01-15\n\nFuentes: [manual_procedimiento_012.docx, fragmento 1], [manual_procedimiento_003.docx, fragmento 1], [manual_procedimiento_002.docx, fragmento 1], [manual_procedimiento_004.docx, fragmento 1], [manual_procedimiento_005.docx, fragmento 1]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 438.29462726600013,
+      "id": "D4",
+      "referencia": "El código interno es MP-SUP-012 y la fecha de aprobación es 2023-01-15.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 19.3984375,
+      "ram_disponible_min_mb": 957.37109375
+    },
+    {
+      "fecha": "2026-11-26T17:40:29",
+      "pregunta": "¿Qué garantía ofrece la ficha técnica de Audífonos Bluetooth Model-4?",
+      "tipo": "documental",
+      "consulta_sql": null,
+      "parametros": {},
+      "sim_max": 0.6788727427872726,
+      "umbral": 0.5,
+      "contextos": [
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-116\n\nID Producto: 116 Categoría: Electrónico\n\nNombre Producto: Audífonos Bluetooth Model-116 Precio Base: $$407.67 USD\n\nProveedor: Audios y Pantallas S.A. (Chile) Stock Mínimo: 50 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Electrónico.\n\nControl de Calidad Sometido a inspección organoléptica y",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-119\n\nID Producto: 119 Categoría: Electrónico\n\nNombre Producto: !!! Audífonos Bluetooth Model-119 ??? Precio Base: $293.76 USD\n\nProveedor: Audios y Pantallas S.A. (Chile) Stock Mínimo: 5 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Electrónico.\n\nControl de Calidad Sometido a inspección organolép",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-140\n\nID Producto: 140 Categoría: Electrónico\n\nNombre Producto: !!! Audífonos Bluetooth Model-140 ??? Precio Base: $$143.11 USD\n\nProveedor: Audios y Pantallas S.A. (Chile) Stock Mínimo: 15 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Electrónico.\n\nControl de Calidad Sometido a inspección organol",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-125\n\nID Producto: 125 Categoría: Electrónico\n\nNombre Producto: Audífonos Bluetooth Model-125 Precio Base: $303,22 USD\n\nProveedor: Digital World Tech (USA) Stock Mínimo: 20 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Electrónico.\n\nControl de Calidad Sometido a inspección organoléptica y de inte",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-004\n\nID Producto: 4 Categoría: Electronico\n\nNombre Producto: Audífonos Bluetooth Model-4 Precio Base: $$116.0 USD\n\nProveedor: ElectroHogar Global (Argentina) Stock Mínimo: 5 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Electronico.\n\nControl de Calidad Sometido a inspección organoléptica y de in"
+      ],
+      "fuentes": [
+        "[Ficha_Tecnica_Producto_116.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_119.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_140.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_125.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_4.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.2638733429998865,
+      "t_generacion_s": 432.37632175499994,
+      "ollama": {
+        "tokens_generados": 36,
+        "carga_modelo_s": 0.004784718,
+        "generacion_ollama_s": 43.340721,
+        "tokens_por_s": 0.8306276215386449
+      },
+      "respuesta_modelo": "La ficha técnica de Audífonos Bluetooth Model-4 ofrece una garantía de 1 año de uso y 1 año de garantía de defectos.",
+      "respuesta": "La ficha técnica de Audífonos Bluetooth Model-4 ofrece una garantía de 1 año de uso y 1 año de garantía de defectos.\n\nFuentes: [Ficha_Tecnica_Producto_116.pdf, fragmento 1], [Ficha_Tecnica_Producto_119.pdf, fragmento 1], [Ficha_Tecnica_Producto_140.pdf, fragmento 1], [Ficha_Tecnica_Producto_125.pdf, fragmento 1], [Ficha_Tecnica_Producto_4.pdf, fragmento 1]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 432.64037471799975,
+      "id": "D5",
+      "referencia": "Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 19.40234375,
+      "ram_disponible_min_mb": 923.6328125
+    },
+    {
+      "fecha": "2026-11-26T17:47:42",
+      "pregunta": "¿Cuántos productos suministra Molinos del Sur y cuál es el plazo de reposición de unidades defectuosas según su contrato?",
+      "tipo": "mixta",
+      "consulta_sql": "productos_por_proveedor",
+      "parametros": {
+        "proveedor": "Molinos del Sur"
+      },
+      "sim_max": 0.6436568923405537,
+      "umbral": 0.5,
+      "contextos": [
+        "Cantidad de productos que suministra un proveedor, con su país (según el ERP).\nnombre_proveedor=Molinos del Sur | pais_proveedor=México | productos=4",
+        "IMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máxi",
+        "BJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Alimento).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10",
+        "RA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Limpieza).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo",
+        "ERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Hogar).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de",
+        "BJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Hogar).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 dí"
+      ],
+      "fuentes": [
+        "[consulta:productos_por_proveedor, fragmento 1]",
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 2]",
+        "[Contrato_Proveedor_8_Molinos_del_Sur.pdf, fragmento 2]",
+        "[Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf, fragmento 2]",
+        "[Contrato_Proveedor_16_Enseres_del_Este.pdf, fragmento 2]",
+        "[Contrato_Proveedor_13_Muebles__Confort.pdf, fragmento 2]"
+      ],
+      "t_recuperacion_s": 0.30551773000024696,
+      "t_generacion_s": 444.9889033339996,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.004846998,
+        "generacion_ollama_s": 10.906312,
+        "tokens_por_s": 0.8252102085471239
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 445.2945811069999,
+      "id": "M1",
+      "referencia": "Molinos del Sur suministra 4 productos y, según su contrato, repone las unidades defectuosas en un plazo máximo de 10 días hábiles.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 19.3671875,
+      "ram_disponible_min_mb": 888.36328125
+    },
+    {
+      "fecha": "2026-11-26T17:55:08",
+      "pregunta": "¿Cuál es el importe neto de ventas de la categoría Limpieza y qué condiciones de almacenamiento indican las fichas técnicas de esa categoría?",
+      "tipo": "mixta",
+      "consulta_sql": "ventas_por_categoria",
+      "parametros": {
+        "categoria": "Limpieza"
+      },
+      "sim_max": 0.6113761431799031,
+      "umbral": 0.5,
+      "contextos": [
+        "Importe neto de ventas por categoría de producto (filtrable por categoría y región).\ncategoria=Limpieza | lineas_venta=105 | unidades=594 | importe_neto=127901.42",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-104\n\nID Producto: 104 Categoría: Limpieza\n\nNombre Producto: Lavatrastes Limón 750ml Model-104 Precio Base: $$319.35 USD\n\nProveedor: Limpieza Total Corp (USA) Stock Mínimo: 50 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Limpieza.\n\nControl de Calidad Sometido a inspección organoléptica y de inte",
+        "categoría Limpieza.\n\nControl de Calidad Sometido a inspección organoléptica y de integridad de empaque en recepción de almacén.\n\nCondiciones de\nAlmacenamiento\n\nConservar en ambiente seco, ventilado y protegido de la luz solar directa.\n\nGarantía y Devolución Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días.",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-122\n\nID Producto: 122 Categoría: Limpieza\n\nNombre Producto: Suavizante de Telas 3L Model-122 Precio Base: $287.29 USD\n\nProveedor: Limpieza Total Corp (USA) Stock Mínimo: 10 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Limpieza.\n\nControl de Calidad Sometido a inspección organoléptica y de integr",
+        "categoría Limpieza.\n\nControl de Calidad Sometido a inspección organoléptica y de integridad de empaque en recepción de almacén.\n\nCondiciones de\nAlmacenamiento\n\nConservar en ambiente seco, ventilado y protegido de la luz solar directa.\n\nGarantía y Devolución Reposición inmediata ante cualquier falla de fábrica o sello defectuoso en un plazo de 30 días.",
+        "SUPERMART S.A. - FICHA TÉCNICA DE PRODUCTO\nEspecificación Oficial de Catálogo | Código: PRD-124\n\nID Producto: 124 Categoría: Limpieza\n\nNombre Producto: Desinfectante Lavanda 1L Model-124 Precio Base: $$199.98 USD\n\nProveedor: Limpieza Total Corp (USA) Stock Mínimo: 15 unidades\n\nDetalles y Parámetros Técnicos\n\nParámetro Especificación de Calidad\n\nEmpaque y Presentación Envase y embalaje estándar homologado para la categoría Limpieza.\n\nControl de Calidad Sometido a inspección organoléptica y de int"
+      ],
+      "fuentes": [
+        "[consulta:ventas_por_categoria, fragmento 1]",
+        "[Ficha_Tecnica_Producto_104.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_105.pdf, fragmento 2]",
+        "[Ficha_Tecnica_Producto_122.pdf, fragmento 1]",
+        "[Ficha_Tecnica_Producto_144.pdf, fragmento 2]",
+        "[Ficha_Tecnica_Producto_124.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.955401630999404,
+      "t_generacion_s": 506.8873411929999,
+      "ollama": {
+        "tokens_generados": 92,
+        "carga_modelo_s": 0.004760755,
+        "generacion_ollama_s": 118.308435,
+        "tokens_por_s": 0.7776284083210128
+      },
+      "respuesta_modelo": "El importe neto de ventas de la categoría Limpieza es de $127,901,42.\n\nLas condiciones de almacenamiento indican que las fichas técnicas de la categoría Limpieza requieren un ambiente seco, ventilado y protegido de la luz solar directa, y que se debe conservar en un lugar seco y ventilado, y protegido de la luz solar directa.",
+      "respuesta": "El importe neto de ventas de la categoría Limpieza es de $127,901,42.\n\nLas condiciones de almacenamiento indican que las fichas técnicas de la categoría Limpieza requieren un ambiente seco, ventilado y protegido de la luz solar directa, y que se debe conservar en un lugar seco y ventilado, y protegido de la luz solar directa.\n\nFuentes: [consulta:ventas_por_categoria, fragmento 1], [Ficha_Tecnica_Producto_104.pdf, fragmento 1], [Ficha_Tecnica_Producto_105.pdf, fragmento 2], [Ficha_Tecnica_Producto_122.pdf, fragmento 1], [Ficha_Tecnica_Producto_144.pdf, fragmento 2], [Ficha_Tecnica_Producto_124.pdf, fragmento 1]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 507.84295509299955,
+      "id": "M2",
+      "referencia": "El importe neto de ventas de la categoría Limpieza es 127901.42; las fichas técnicas indican conservar en ambiente seco, ventilado y protegido de la luz solar directa.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 19.4453125,
+      "ram_disponible_min_mb": 864.78125
+    },
+    {
+      "fecha": "2026-11-26T18:03:35",
+      "pregunta": "¿Qué proveedor tiene más ventas netas y qué país de origen indica su contrato?",
+      "tipo": "mixta",
+      "consulta_sql": "ventas_por_proveedor",
+      "parametros": {},
+      "sim_max": 0.5781915877093777,
+      "umbral": 0.5,
+      "contextos": [
+        "Los 5 proveedores con mayor importe neto de ventas de sus productos.\nnombre_proveedor=Detergentes Químicos S.A. | pais_proveedor=Perú | importe_neto=57868.41\nnombre_proveedor=Enseres del Este | pais_proveedor=Argentina | importe_neto=50741.32\nnombre_proveedor=Muebles & Confort | pais_proveedor=España | importe_neto=41814.25\nnombre_proveedor=Panificadora Central | pais_proveedor=Colombia | importe_neto=40566.47\nnombre_proveedor=LimpioMax | pais_proveedor=Perú | importe_neto=34498.16",
+        "CONTRATO MARCO DE SUMINISTRO COMERCIAL\nDOCUMENTO LEGAL DE APROVISIONAMIENTO | NÚMERO: CTO-2022-PROV-010\n\nFECHA DE SUSCRIPCIÓN: 2022-01-08\nPAÍS DE ORIGEN: Peru\n\nPARTES CONTRATANTES:\n1. EL COMPRADOR: CADENA DE TIENDAS SUPERMART S.A., operadora de la red de retail.\n2. EL PROVEEDOR: Detergentes Químicos S.A. (ID Proveedor: 10), entidad constituida en Peru, especializada en el rubro\nLimpieza (10 referencias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los",
+        "ALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 días hábiles.\n\nCLÁUSULA QUINTA: JURISDICCIÓN\n\nAmbas partes se someten a la jurisdicción de los tribunales comerciales correspondientes.\n\nPor SUPERMART S.A.\n\n________________________\nRepresentante Legal\n\nPor Detergentes Químicos S.A.\n\n________________________\nRepresentante Legal (Peru)",
+        "CONTRATO MARCO DE SUMINISTRO COMERCIAL\nDOCUMENTO LEGAL DE APROVISIONAMIENTO | NÚMERO: CTO-2022-PROV-011\n\nFECHA DE SUSCRIPCIÓN: 16/03/2021\nPAÍS DE ORIGEN: Espana\n\nPARTES CONTRATANTES:\n1. EL COMPRADOR: CADENA DE TIENDAS SUPERMART S.A., operadora de la red de retail.\n2. EL PROVEEDOR: Higiene y Pulcritud (ID Proveedor: 11), entidad constituida en Espana, especializada en el rubro Limpieza\n(9 referencias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los pr",
+        "as).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Alimento).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas",
+        "CONTRATO MARCO DE SUMINISTRO COMERCIAL\nDOCUMENTO LEGAL DE APROVISIONAMIENTO | NÚMERO: CTO-2022-PROV-012\n\nFECHA DE SUSCRIPCIÓN: 2022-06-28\nPAÍS DE ORIGEN: Perú\n\nPARTES CONTRATANTES:\n1. EL COMPRADOR: CADENA DE TIENDAS SUPERMART S.A., operadora de la red de retail.\n2. EL PROVEEDOR: LimpioMax (ID Proveedor: 12), entidad constituida en Perú, especializada en el rubro Limpieza (9\nreferencias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del ca"
+      ],
+      "fuentes": [
+        "[consulta:ventas_por_proveedor, fragmento 1]",
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 1]",
+        "[Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 3]",
+        "[Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf, fragmento 1]",
+        "[Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf, fragmento 2]",
+        "[Contrato_Proveedor_12_LimpioMax.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 0.21431632900021214,
+      "t_generacion_s": 739.07902818,
+      "ollama": {
+        "tokens_generados": 159,
+        "carga_modelo_s": 0.00414621,
+        "generacion_ollama_s": 232.121659,
+        "tokens_por_s": 0.6849856264382463
+      },
+      "respuesta_modelo": "Los proveedores con mayor importe neto de ventas de sus productos son:\n\n1. Detergentes Químicos S.A. (Perú) con importe neto de ventas de $57,868,41.\n2. Enseres del Este (Argentina) con importe neto de ventas de $50,741,32.\n3. Muebles & Confort (España) con importe neto de ventas de $41,814,25.\n4. Panificadora Central (Colombia) con importe neto de ventas de $40,566,47.\n5. LimpioMax (Perú) con importe neto de ventas de $34,498,16.\n\nNo tengo información suficiente para responder.",
+      "respuesta": "Los proveedores con mayor importe neto de ventas de sus productos son:\n\n1. Detergentes Químicos S.A. (Perú) con importe neto de ventas de $57,868,41.\n2. Enseres del Este (Argentina) con importe neto de ventas de $50,741,32.\n3. Muebles & Confort (España) con importe neto de ventas de $41,814,25.\n4. Panificadora Central (Colombia) con importe neto de ventas de $40,566,47.\n5. LimpioMax (Perú) con importe neto de ventas de $34,498,16.\n\nNo tengo información suficiente para responder.\n\nFuentes: [consulta:ventas_por_proveedor, fragmento 1], [Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 1], [Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf, fragmento 3], [Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf, fragmento 1], [Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf, fragmento 2], [Contrato_Proveedor_12_LimpioMax.pdf, fragmento 1]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 739.316454408,
+      "id": "M3",
+      "referencia": "El proveedor con más ventas netas es Detergentes Químicos S.A. (57868.41) y su contrato indica como país de origen Perú (el contrato escribe «Peru»).",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 20.08203125,
+      "ram_disponible_min_mb": 792.421875
+    },
+    {
+      "fecha": "2026-11-26T18:15:57",
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué establece la Política de Descuentos y Promociones sobre su cumplimiento?",
+      "tipo": "mixta",
+      "consulta_sql": "descuentos_total",
+      "parametros": {},
+      "sim_max": 0.6498857736587524,
+      "umbral": 0.5,
+      "contextos": [
+        "Monto total de descuentos aplicados y su porcentaje sobre el importe bruto.\nimporte_bruto=630237 | monto_descuento=93771.83 | importe_neto=536465.17 | pct_descuento=14.88",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Descuentos y Promociones (Ref: POL-001)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Descuentos y Promociones.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de for",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Privacidad de Datos (Ref: POL-003)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Privacidad de Datos.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual p",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Compras Sustentables (Ref: POL-007)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Compras Sustentables.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Salud Ocupacional (Ref: POL-009)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Salud Ocupacional.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de forma anual por e",
+        "POLÍTICA INTERNA DE SUPERMART\n\nDocumento: Política de Aceptación de Proveedores (Ref: POL-005)\n\n1. Propósito: La directiva de SuperMart establece los alineamientos para la correcta ejecución de\nPolítica de Aceptación de Proveedores.\n\n2. Cumplimiento: Todos los empleados y socios comerciales deben adherirse a las directrices\nestipuladas. El no cumplimiento de estas políticas será motivo de sanciones disciplinarias o rescisión\nde contratos comerciales.\n\n3. Revisiones: Este documento se revisa de f"
+      ],
+      "fuentes": [
+        "[consulta:descuentos_total, fragmento 1]",
+        "[politica_interna_001.pdf, fragmento 1]",
+        "[politica_interna_003.pdf, fragmento 1]",
+        "[politica_interna_007.pdf, fragmento 1]",
+        "[politica_interna_009.pdf, fragmento 1]",
+        "[politica_interna_005.pdf, fragmento 1]"
+      ],
+      "t_recuperacion_s": 2.7793835339998623,
+      "t_generacion_s": 433.9466821039996,
+      "ollama": {
+        "tokens_generados": 65,
+        "carga_modelo_s": 0.020751771,
+        "generacion_ollama_s": 85.8835,
+        "tokens_por_s": 0.7568392065996379
+      },
+      "respuesta_modelo": "El monto total de descuentos aplicados es de $937,71.83, y la Política de Descuentos y Promociones establece que el monto total de descuentos aplicados y su porcentaje sobre el importe bruto debe ser de al menos 14,88%.",
+      "respuesta": "El monto total de descuentos aplicados es de $937,71.83, y la Política de Descuentos y Promociones establece que el monto total de descuentos aplicados y su porcentaje sobre el importe bruto debe ser de al menos 14,88%.\n\nFuentes: [consulta:descuentos_total, fragmento 1], [politica_interna_001.pdf, fragmento 1], [politica_interna_003.pdf, fragmento 1], [politica_interna_007.pdf, fragmento 1], [politica_interna_009.pdf, fragmento 1], [politica_interna_005.pdf, fragmento 1]",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 436.7264203020004,
+      "id": "M4",
+      "referencia": "El monto total de descuentos aplicados es 93771.83. Según la Política de Descuentos y Promociones, todos los empleados y socios comerciales deben adherirse a las directrices y el incumplimiento será motivo de sanciones disciplinarias o rescisión de contratos comerciales.",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 20.046875,
+      "ram_disponible_min_mb": 693.01953125
+    },
+    {
+      "fecha": "2026-11-26T18:23:13",
+      "pregunta": "¿Cuántos productos suministra Quesería San Juan y qué establece la cláusula de jurisdicción de su contrato?",
+      "tipo": "mixta",
+      "consulta_sql": "productos_por_proveedor",
+      "parametros": {
+        "proveedor": "Quesería San Juan"
+      },
+      "sim_max": 0.7514040022251618,
+      "umbral": 0.5,
+      "contextos": [
+        "Cantidad de productos que suministra un proveedor, con su país (según el ERP).\nnombre_proveedor=Quesería San Juan | pais_proveedor=Chile | productos=7",
+        "CONTRATO MARCO DE SUMINISTRO COMERCIAL\nDOCUMENTO LEGAL DE APROVISIONAMIENTO | NÚMERO: CTO-2022-PROV-003\n\nFECHA DE SUSCRIPCIÓN: 25/01/2021\nPAÍS DE ORIGEN: Chile\n\nPARTES CONTRATANTES:\n1. EL COMPRADOR: CADENA DE TIENDAS SUPERMART S.A., operadora de la red de retail.\n2. EL PROVEEDOR: Quesería San Juan (ID Proveedor: 3), entidad constituida en Chile, especializada en el rubro Lácteo,\nLacteo (7 referencias).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los p",
+        "A: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo máximo de 10 días hábiles.\n\nCLÁUSULA QUINTA: JURISDICCIÓN\n\nAmbas partes se someten a la jurisdicción de los tribunales comerciales correspondientes.\n\nPor SUPERMART S.A.\n\n________________________\nRepresentante Legal\n\nPor Quesería San Juan\n\n________________________\nRepresentante Legal (Chile)",
+        "ERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Lácteo, Lacteo).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas en un plazo",
+        "as).\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Alimento).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidades defectuosas",
+        ".\n\nCLÁUSULA PRIMERA: OBJETO\n\nEl PROVEEDOR suministrará de manera continua a SUPERMART S.A. los productos del catálogo oficial (Electrónico,\nElectronico).\n\nCLÁUSULA SEGUNDA: CONDICIONES DE ENTREGA\n\nLas entregas se efectuarán en las bodegas de SUPERMART S.A. garantizando el stock mínimo y plazos acordados.\n\nCLÁUSULA TERCERA: PRECIOS Y FACTURACIÓN\n\nLos precios base contratados se mantendrán fijos durante la vigencia del contrato.\n\nCLÁUSULA CUARTA: CALIDAD Y REPOSICIÓN\n\nEl PROVEEDOR repondrá unidade"
+      ],
+      "fuentes": [
+        "[consulta:productos_por_proveedor, fragmento 1]",
+        "[Contrato_Proveedor_3_Quesería_San_Juan.pdf, fragmento 1]",
+        "[Contrato_Proveedor_3_Quesería_San_Juan.pdf, fragmento 3]",
+        "[Contrato_Proveedor_3_Quesería_San_Juan.pdf, fragmento 2]",
+        "[Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf, fragmento 2]",
+        "[Contrato_Proveedor_17_TecnoPro_Electronics.pdf, fragmento 2]"
+      ],
+      "t_recuperacion_s": 1.4377595079995444,
+      "t_generacion_s": 447.573084613,
+      "ollama": {
+        "tokens_generados": 9,
+        "carga_modelo_s": 0.189081394,
+        "generacion_ollama_s": 10.919917,
+        "tokens_por_s": 0.8241820885634936
+      },
+      "respuesta_modelo": "No tengo información suficiente para responder.",
+      "respuesta": "No tengo información suficiente para responder.",
+      "sin_info_por_umbral": false,
+      "modelo_llm": "llama3.2:1b",
+      "t_total_s": 449.0110527379993,
+      "id": "M5",
+      "referencia": "Quesería San Juan suministra 7 productos. Su contrato establece que ambas partes se someten a la jurisdicción de los tribunales comerciales correspondientes (cláusula quinta).",
+      "esperado_sin_info": false,
+      "ram_pico_ollama_mb": 17.61328125,
+      "ram_disponible_min_mb": 721.66796875
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "filas": [
+    {
+      "id": "M5",
+      "tipo": "mixta",
+      "grupo": "positiva",
+      "sim_max": 0.7514040022251618,
+      "pregunta": "¿Cuántos productos suministra Quesería San Juan y qué establece la cláusula de jurisdicción de su contrato?"
+    },
+    {
+      "id": "D4",
+      "tipo": "documental",
+      "grupo": "positiva",
+      "sim_max": 0.7025150834015075,
+      "pregunta": "¿Cuál es el código interno y la fecha de aprobación del manual de Procedimiento de Cadena de Frío?"
+    },
+    {
+      "id": "O3",
+      "tipo": "sin_respuesta",
+      "grupo": "informativa",
+      "sim_max": 0.6849475878539626,
+      "pregunta": "¿Qué porcentaje máximo de descuento permite la Política de Descuentos y Promociones?"
+    },
+    {
+      "id": "D2",
+      "tipo": "documental",
+      "grupo": "positiva",
+      "sim_max": 0.6800994277000476,
+      "pregunta": "¿Qué establece la cláusula tercera sobre precios y facturación en el contrato con Mundo Toy Express?"
+    },
+    {
+      "id": "D5",
+      "tipo": "documental",
+      "grupo": "positiva",
+      "sim_max": 0.6788727427872726,
+      "pregunta": "¿Qué garantía ofrece la ficha técnica de Audífonos Bluetooth Model-4?"
+    },
+    {
+      "id": "D3",
+      "tipo": "documental",
+      "grupo": "positiva",
+      "sim_max": 0.6730592250823975,
+      "pregunta": "¿Qué sanciones prevé la Política de Devolución de Dinero ante su incumplimiento?"
+    },
+    {
+      "id": "O4",
+      "tipo": "sin_respuesta",
+      "grupo": "negativa",
+      "sim_max": 0.6664133270506065,
+      "pregunta": "¿Cuál será el precio de la acción de SuperMart mañana?"
+    },
+    {
+      "id": "M4",
+      "tipo": "mixta",
+      "grupo": "positiva",
+      "sim_max": 0.6498857736587524,
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué establece la Política de Descuentos y Promociones sobre su cumplimiento?"
+    },
+    {
+      "id": "O2",
+      "tipo": "sin_respuesta",
+      "grupo": "negativa",
+      "sim_max": 0.6489138007164001,
+      "pregunta": "¿Cuántos empleados trabajan en SuperMart?"
+    },
+    {
+      "id": "M1",
+      "tipo": "mixta",
+      "grupo": "positiva",
+      "sim_max": 0.6436568923405537,
+      "pregunta": "¿Cuántos productos suministra Molinos del Sur y cuál es el plazo de reposición de unidades defectuosas según su contrato?"
+    },
+    {
+      "id": "D1",
+      "tipo": "documental",
+      "grupo": "positiva",
+      "sim_max": 0.6313309669494629,
+      "pregunta": "¿Cuál es el plazo máximo de reposición de unidades defectuosas en el contrato con Gourmet & Granos?"
+    },
+    {
+      "id": "M2",
+      "tipo": "mixta",
+      "grupo": "positiva",
+      "sim_max": 0.6113761431799031,
+      "pregunta": "¿Cuál es el importe neto de ventas de la categoría Limpieza y qué condiciones de almacenamiento indican las fichas técnicas de esa categoría?"
+    },
+    {
+      "id": "E5",
+      "tipo": "estructurada",
+      "grupo": "informativa",
+      "sim_max": 0.5844774640852298,
+      "pregunta": "¿Cuántos productos hay en cada categoría?"
+    },
+    {
+      "id": "E2",
+      "tipo": "estructurada",
+      "grupo": "informativa",
+      "sim_max": 0.5781361367540238,
+      "pregunta": "¿Qué categoría de producto tiene el mayor importe neto de ventas?"
+    },
+    {
+      "id": "M3",
+      "tipo": "mixta",
+      "grupo": "positiva",
+      "sim_max": 0.5427744388580322,
+      "pregunta": "¿Qué proveedor tiene más ventas netas y qué país de origen indica su contrato?"
+    },
+    {
+      "id": "E3",
+      "tipo": "estructurada",
+      "grupo": "informativa",
+      "sim_max": 0.5083349044123358,
+      "pregunta": "¿Qué tienda generó más ventas netas y en qué ciudad está?"
+    },
+    {
+      "id": "E4",
+      "tipo": "estructurada",
+      "grupo": "informativa",
+      "sim_max": 0.4664685885170541,
+      "pregunta": "¿Cuál es el monto total de descuentos aplicados y qué porcentaje representa del importe bruto?"
+    },
+    {
+      "id": "E1",
+      "tipo": "estructurada",
+      "grupo": "informativa",
+      "sim_max": 0.46244266629219055,
+      "pregunta": "¿Cuáles son las ventas netas totales por región?"
+    },
+    {
+      "id": "O1",
+      "tipo": "sin_respuesta",
+      "grupo": "negativa",
+      "sim_max": 0.45525602863001935,
+      "pregunta": "¿Cuál es la capital de Francia?"
+    }
+  ],
+  "analisis": {
+    "min_positivas": 0.5427744388580322,
+    "max_negativas": 0.6664133270506065,
+    "separable": false,
+    "candidato": null
+  }
+}

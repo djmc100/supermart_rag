@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "juez": "qwen2.5:7b",
+    "respuestas": "eval/resultados/respuestas_llama3.2-1b.json",
+    "fecha": "2026-11-29T11:30:42",
+    "respuesta_evaluada": "respuesta_modelo (sin la línea 'Fuentes:' añadida por el código)"
+  },
+  "entradas": [
+    {
+      "id": "E1",
+      "tipo": "estructurada",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 8.560369201999947
+    },
+    {
+      "id": "E2",
+      "tipo": "estructurada",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.5,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.19995857178287416,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 11.146829346999766
+    },
+    {
+      "id": "E3",
+      "tipo": "estructurada",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.10289165290698721,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 10.860357135999948
+    },
+    {
+      "id": "E4",
+      "tipo": "estructurada",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.17449021336175022,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 12.383314925999912
+    },
+    {
+      "id": "E5",
+      "tipo": "estructurada",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 6.7565264270001535
+    },
+    {
+      "id": "D1",
+      "tipo": "documental",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.4606617857916285,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.49999999995,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 17.38797778299977
+    },
+    {
+      "id": "D2",
+      "tipo": "documental",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.5244196165665399,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.99999999998,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 19.416529714999797
+    },
+    {
+      "id": "D3",
+      "tipo": "documental",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 16.039541926999846
+    },
+    {
+      "id": "D4",
+      "tipo": "documental",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.6603061313872418,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 27.063990370000283
+    },
+    {
+      "id": "D5",
+      "tipo": "documental",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.630871203547741,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.0,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 22.27182902700042
+    },
+    {
+      "id": "M1",
+      "tipo": "mixta",
+      "metricas": {
+        "faithfulness": {
+          "valor": 1.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 23.620653028000106
+    },
+    {
+      "id": "M2",
+      "tipo": "mixta",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.7142857142857143,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.2712299557892167,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 40.724187981999876
+    },
+    {
+      "id": "M3",
+      "tipo": "mixta",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.8333333333333334,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.99999999995,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 42.743572589999985
+    },
+    {
+      "id": "M4",
+      "tipo": "mixta",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.5,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.16024587289003914,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.9999999999,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 31.288542444000086
+    },
+    {
+      "id": "M5",
+      "tipo": "mixta",
+      "metricas": {
+        "faithfulness": {
+          "valor": 0.0,
+          "error": null
+        },
+        "answer_relevancy": {
+          "valor": 0.0,
+          "error": null
+        },
+        "context_precision": {
+          "valor": 0.49999999995,
+          "error": null
+        }
+      },
+      "tiempo_evaluacion_s": 25.96429566400002
+    }
+  ]
+}

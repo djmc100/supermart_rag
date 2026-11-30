@@ -1,0 +1,311 @@
+[
+  {
+    "id": "R1",
+    "consulta": "MP-SUP-012",
+    "que_prueba": "código exacto (la búsqueda léxica debería ayudar)",
+    "esperado_prefijo": [
+      "manual_procedimiento_012"
+    ],
+    "rangos": {
+      "vectorial": 5,
+      "lexica": 1,
+      "hibrida": 3
+    },
+    "top3": {
+      "vectorial": [
+        "manual_procedimiento_001.docx#1",
+        "manual_procedimiento_014.docx#1",
+        "manual_procedimiento_010.docx#1"
+      ],
+      "lexica": [
+        "manual_procedimiento_012.docx#1",
+        "manual_procedimiento_014.docx#1",
+        "Contrato_Proveedor_17_TecnoPro_Electronics.pdf#1"
+      ],
+      "hibrida": [
+        "manual_procedimiento_014.docx#1",
+        "manual_procedimiento_001.docx#1",
+        "manual_procedimiento_012.docx#1"
+      ]
+    },
+    "mejor": "lexica"
+  },
+  {
+    "id": "R2",
+    "consulta": "¿Cuál es el código del manual de cadena de frío?",
+    "que_prueba": "pregunta natural con el nombre del manual",
+    "esperado_prefijo": [
+      "manual_procedimiento_012"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 1,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "manual_procedimiento_012.docx#1",
+        "manual_procedimiento_013.docx#2",
+        "manual_procedimiento_005.docx#2"
+      ],
+      "lexica": [
+        "manual_procedimiento_012.docx#1",
+        "manual_procedimiento_001.docx#1",
+        "manual_procedimiento_002.docx#1"
+      ],
+      "hibrida": [
+        "manual_procedimiento_012.docx#1",
+        "manual_procedimiento_011.docx#1",
+        "manual_procedimiento_004.docx#1"
+      ]
+    },
+    "mejor": "empate"
+  },
+  {
+    "id": "R3",
+    "consulta": "plazo de reposición de unidades defectuosas Molinos del Sur",
+    "que_prueba": "palabras clave + nombre de proveedor",
+    "esperado_prefijo": [
+      "Contrato_Proveedor_8_"
+    ],
+    "rangos": {
+      "vectorial": null,
+      "lexica": 1,
+      "hibrida": 3
+    },
+    "top3": {
+      "vectorial": [
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf#2",
+        "Contrato_Proveedor_19_Digital_World_Tech.pdf#2",
+        "Contrato_Proveedor_9_Limpieza_Total_Corp.pdf#2"
+      ],
+      "lexica": [
+        "Contrato_Proveedor_8_Molinos_del_Sur.pdf#3",
+        "Contrato_Proveedor_8_Molinos_del_Sur.pdf#2",
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf#2"
+      ],
+      "hibrida": [
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf#2",
+        "Contrato_Proveedor_11_Higiene_y_Pulcritud.pdf#2",
+        "Contrato_Proveedor_8_Molinos_del_Sur.pdf#3"
+      ]
+    },
+    "mejor": "lexica"
+  },
+  {
+    "id": "R4",
+    "consulta": "¿qué pasa si un empleado no respeta las normas de devolución de dinero?",
+    "que_prueba": "paráfrasis: comparte pocas palabras con el texto",
+    "esperado_prefijo": [
+      "politica_interna_006"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 2,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "politica_interna_006.pdf#1",
+        "Contrato_Proveedor_4_Alimentos_Nutritivos_Co.pdf#3",
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3"
+      ],
+      "lexica": [
+        "manual_procedimiento_001.docx#1",
+        "politica_interna_006.pdf#1",
+        "manual_procedimiento_002.docx#1"
+      ],
+      "hibrida": [
+        "politica_interna_006.pdf#1",
+        "manual_procedimiento_003.docx#1",
+        "manual_procedimiento_008.docx#1"
+      ]
+    },
+    "mejor": "vectorial = hibrida"
+  },
+  {
+    "id": "R5",
+    "consulta": "garantía del producto Audífonos Bluetooth Model-4",
+    "que_prueba": "nombre de producto concreto",
+    "esperado_prefijo": [
+      "Ficha_Tecnica_Producto_4"
+    ],
+    "rangos": {
+      "vectorial": 4,
+      "lexica": 5,
+      "hibrida": 5
+    },
+    "top3": {
+      "vectorial": [
+        "Ficha_Tecnica_Producto_119.pdf#1",
+        "Ficha_Tecnica_Producto_140.pdf#1",
+        "Ficha_Tecnica_Producto_116.pdf#1"
+      ],
+      "lexica": [
+        "Ficha_Tecnica_Producto_116.pdf#1",
+        "Ficha_Tecnica_Producto_119.pdf#1",
+        "Ficha_Tecnica_Producto_125.pdf#1"
+      ],
+      "hibrida": [
+        "Ficha_Tecnica_Producto_119.pdf#1",
+        "Ficha_Tecnica_Producto_116.pdf#1",
+        "Ficha_Tecnica_Producto_140.pdf#1"
+      ]
+    },
+    "mejor": "vectorial"
+  },
+  {
+    "id": "R6",
+    "consulta": "sanciones disciplinarias rescisión de contratos comerciales",
+    "que_prueba": "frase literal; las 10 políticas dicen lo mismo (ambigüedad real)",
+    "esperado_prefijo": [
+      "politica_interna_"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 1,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "politica_interna_004.pdf#2",
+        "politica_interna_010.pdf#2",
+        "politica_interna_005.pdf#2"
+      ],
+      "lexica": [
+        "politica_interna_001.pdf#1",
+        "politica_interna_002.pdf#1",
+        "politica_interna_003.pdf#1"
+      ],
+      "hibrida": [
+        "politica_interna_002.pdf#1",
+        "politica_interna_001.pdf#1",
+        "politica_interna_003.pdf#1"
+      ]
+    },
+    "mejor": "empate"
+  },
+  {
+    "id": "R7",
+    "consulta": "precios fijos durante la vigencia del contrato Mundo Toy Express",
+    "que_prueba": "cláusula + proveedor",
+    "esperado_prefijo": [
+      "Contrato_Proveedor_22_"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 1,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#1",
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#3",
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#2"
+      ],
+      "lexica": [
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#2",
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#1",
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf#2"
+      ],
+      "hibrida": [
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#1",
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#2",
+        "Contrato_Proveedor_22_Mundo_Toy_Express.pdf#3"
+      ]
+    },
+    "mejor": "empate"
+  },
+  {
+    "id": "R8",
+    "consulta": "jurisdicción tribunales comerciales Quesería San Juan",
+    "que_prueba": "cláusula + proveedor con tilde",
+    "esperado_prefijo": [
+      "Contrato_Proveedor_3_"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 1,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3",
+        "Contrato_Proveedor_23_Juegos_y_Diversión.pdf#3",
+        "Contrato_Proveedor_8_Molinos_del_Sur.pdf#3"
+      ],
+      "lexica": [
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3",
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#1",
+        "Contrato_Proveedor_10_Detergentes_Químicos_SA.pdf#3"
+      ],
+      "hibrida": [
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3",
+        "Contrato_Proveedor_13_Muebles__Confort.pdf#3",
+        "Contrato_Proveedor_14_Hogar_Decoraciones.pdf#3"
+      ]
+    },
+    "mejor": "empate"
+  },
+  {
+    "id": "R9",
+    "consulta": "¿cómo se maneja la mercancía que llega caducada?",
+    "que_prueba": "paráfrasis: 'caducada' vs 'Productos Caducados'",
+    "esperado_prefijo": [
+      "manual_procedimiento_006"
+    ],
+    "rangos": {
+      "vectorial": null,
+      "lexica": 1,
+      "hibrida": 2
+    },
+    "top3": {
+      "vectorial": [
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3",
+        "Contrato_Proveedor_2_Lácteos_del_Valle_SA.pdf#3",
+        "Contrato_Proveedor_5_Panificadora_Central.pdf#3"
+      ],
+      "lexica": [
+        "manual_procedimiento_006.docx#1",
+        "manual_procedimiento_005.docx#1"
+      ],
+      "hibrida": [
+        "Contrato_Proveedor_3_Quesería_San_Juan.pdf#3",
+        "manual_procedimiento_006.docx#1",
+        "Contrato_Proveedor_2_Lácteos_del_Valle_SA.pdf#3"
+      ]
+    },
+    "mejor": "lexica"
+  },
+  {
+    "id": "R10",
+    "consulta": "condiciones de almacenamiento para productos de limpieza",
+    "que_prueba": "consulta general: hay muchas fichas válidas",
+    "esperado_prefijo": [
+      "Ficha_Tecnica_Producto_"
+    ],
+    "rangos": {
+      "vectorial": 1,
+      "lexica": 1,
+      "hibrida": 1
+    },
+    "top3": {
+      "vectorial": [
+        "Ficha_Tecnica_Producto_101.pdf#2",
+        "Ficha_Tecnica_Producto_79.pdf#2",
+        "Ficha_Tecnica_Producto_88.pdf#2"
+      ],
+      "lexica": [
+        "Ficha_Tecnica_Producto_104.pdf#1",
+        "Ficha_Tecnica_Producto_122.pdf#1",
+        "Ficha_Tecnica_Producto_124.pdf#1"
+      ],
+      "hibrida": [
+        "Ficha_Tecnica_Producto_101.pdf#2",
+        "Ficha_Tecnica_Producto_104.pdf#1",
+        "Ficha_Tecnica_Producto_122.pdf#1"
+      ]
+    },
+    "mejor": "empate"
+  }
+]
