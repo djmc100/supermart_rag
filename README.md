@@ -1,6 +1,13 @@
-# SuperMart RAG – Tarea Extraclase Integradora (Equipo 1 · Llama 3.2 1B)
-
-Sistemas de Información · 4.º año de Ciencia de la Computación · curso 2026-2027.
+# SuperMart RAG – Tarea Extraclase Integradora (Equipo 1 · Llama 3.2 1B) – Sistemas de Información · 4.º año de Ciencia de la Computación · curso 2026-2027.
+## Integrantes:
+- Abraham Manuel Vizcaíno Ruiz
+- Amanda de la Caridad Jiménez Pérez
+- Daniela González Vilches
+- Dayra Hernández Hernández
+- Diego Javier Machado Cañizares 
+- Jennifer de la Caridad Amaro Fernández
+- Miguel Ernesto González Jiménez
+- Orelvis Yoel Ramos Chavez
 
 Pipeline completo sobre el caso SuperMart: **fuentes → ETL en Pentaho → mercado de datos + Data Vault (PostgreSQL) →
 documentos (PDF/DOCX) → chunking → embeddings → pgvector → búsqueda híbrida → RAG con Llama 3.2 1B → evaluación con RAGAS.**
@@ -42,7 +49,7 @@ El stack obligatorio (Pentaho, PostgreSQL + pgvector, Extractous, sentence-trans
 
 ## 3. Requisitos
 
-- Linux. Hardware de referencia (muy limitado): **3,7 GB de RAM** (~1,9 GB disponibles) y 6 GB de swap. Solo **un modelo cargado a la vez**.
+- Linux. Hardware de referencia: **3,7 GB de RAM** y 6 GB de swap. Solo **un modelo cargado a la vez**.
 - PostgreSQL 16 con la extensión **pgvector**, Ollama, Python 3.10+, Pentaho Data Integration (Spoon/Kitchen).
 - Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; juez `qwen2.5:7b` (varios GB; en este equipo corrió en Google Colab); MiniLM ≈ 90 MB).
 
@@ -189,7 +196,7 @@ python src/evaluacion.py resumen --respuestas eval/resultados/respuestas_llama3.
 - Los archivos de `eval/resultados/` son datos crudos: no se editan a mano.
 - `answer_relevancy` necesita embeddings; se usa el mismo MiniLM local. La API de embeddings de RAGAS cambia entre versiones: si falla, `evaluar` lo registra y el motivo sale en el resumen.
 
-**Mediciones para la diapositiva comparativa:** `generar` guarda tiempo medio, RAM de Ollama en reposo (modelo cargado, sin consulta) y pico durante la respuesta. Compleméntalo mirando `htop` y `ollama ps` durante la defensa.
+**Mediciones para la diapositiva comparativa:** `generar` guarda tiempo medio, RAM de Ollama en reposo (modelo cargado, sin consulta) y pico durante la respuesta.
 
 ## 8. Parámetros que se cambian en la defensa
 
@@ -233,5 +240,5 @@ tests/
 - La edad y el rango de edad de `dim_cliente` se calculan con la fecha de la carga (PDI usa la fecha actual), así que cambian con el tiempo.
 - MiniLM está entrenado sobre todo en inglés; con documentos en español rinde peor. El modelo multilingüe es un experimento extra (sección 8).
 - Un modelo de 1B puede ignorar el contexto y alucinar aunque el prompt sea estricto: es parte del análisis (`docs/analisis_llm.md`), que se redacta **con resultados reales**.
-- **Tiempos y RAM medidos en una laptop con ~0,7 GB de RAM disponible en reposo** (`ram_disponible_reposo_mb` en `respuestas_llama3.2-1b.json`): Llama 3.2 1B tardó de media ~384 s por pregunta (~1 token/s). Con esa presión de memoria el sistema paginó y la RAM de Ollama que mide `evaluacion.py` (suma del RSS de los procesos `ollama`) salió de solo 19–37 MB, un valor que no representa el consumo real del modelo: contrástalo con `ollama ps` y `htop` antes de citarlo (ver `docs/analisis_llm.md`).
+- **Tiempos y RAM medidos en una laptop con ~0,7 GB de RAM disponible en reposo** (`ram_disponible_reposo_mb` en `respuestas_llama3.2-1b.json`): Llama 3.2 1B tardó de media ~384 s por pregunta (~1 token/s). Con esa presión de memoria el sistema paginó y la RAM de Ollama que mide `evaluacion.py` (suma del RSS de los procesos `ollama`) salió de solo 19–37 MB, un valor que no representa el consumo real del modelo.
 - El umbral de similitud no separa las preguntas fuera de dominio de las contestables (sección 6, «Umbral de “sin información”»): las preguntas sin respuesta O2, O3 y O4 las resuelve el modelo, no el umbral.
