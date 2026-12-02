@@ -222,7 +222,7 @@ Cubren: chunking, `tsquery`, RRF y fusión, enrutador (las 15 preguntas + 4 fuer
 
 ```
 README.md  requirements.txt  requirements.lock.txt  .env.example  .gitignore
-docs/      bitacora_ia.md  bitacora_llm_asignado.md  manual_usuario.md  analisis_llm.md  guia_defensa.md  evidencias_etl.md
+docs/      bitacora_ia.md  bitacora_llm_asignado.md  manual_usuario.md  analisis_llm.md evidencias_etl.md
 pentaho/   Trabajos/ Transformaciones/ datos/ rechazados/
 sql/       SupermartDW.sql SupermartDV.sql Gobernanza_supermart_dv.sql init_pgvector.sql
            consultas_estructuradas.sql conteo_filas_dw.sql conteo_filas_dv.sql
