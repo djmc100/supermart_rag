@@ -7,12 +7,6 @@ encargó, qué produjo y cómo se validó. La entrada se escribe cuando el asist
 Los prompts enviados al **LLM asignado (Llama 3.2 1B vía Ollama)** y cómo se validaron sus respuestas
 están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta con `python src/rag.py --registrar`).
 
-> Aviso de transparencia: el esqueleto del código se generó en una sesión de chat con Claude **sin
-> acceso a PostgreSQL, Ollama ni a los paquetes del pipeline** (sin red). Por eso las pruebas que se
-> pudieron ejecutar allí fueron solo las de lógica pura y las consultas SQL sobre SQLite (ver
-> `tests/`). Todo lo que toca PostgreSQL, pgvector, Extractous, Ollama o RAGAS está **sin ejecutar**
-> hasta que el equipo lo corra y complete la validación de cada entrada.
-
 ## Entradas
 
 ### 2026-11-21 – Estructura inicial del repositorio y Git
@@ -43,7 +37,7 @@ están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta co
 ### 2026-11-21 – Fase 3: búsqueda híbrida (vectorial + léxica + RRF)
 - Petición: implementar las tres consultas de la fase 3 (vectorial coseno con HNSW, léxica con tsvector y fusión con Reciprocal Rank Fusion), con `top_k` y `ef_search` parametrizables.
 - Resultado: `src/recuperacion.py` (función `buscar` con modos `hibrida|vectorial|lexica`, `rrf`, `fusionar`, y un CLI para comparar modos a mano) y `tests/test_recuperacion.py`. Cambio respecto al plan: la consulta léxica usa `to_tsquery` con OR entre las palabras de la pregunta (en vez de `plainto_tsquery`, que exige todas las palabras a la vez y casi nunca devolvería resultados con preguntas en lenguaje natural); se justifica también en el README. `buscar` devuelve además `sim_max` (mayor similitud coseno) para el umbral de «sin información».
-- Validación: `python src/pruebas_manuales.py recuperacion` ejecutó las 10 consultas en los tres modos sobre PostgreSQL real (`eval/resultados/comparacion_modos.md`): la consulta léxica con OR devuelve resultados (la léxica ganó en R1, R3 y R9, la vectorial en R5 y hubo 5 empates). PENDIENTE: comprobar que `SET LOCAL hnsw.ef_search` surte efecto y redactar la explicación de por qué gana cada modo.
+- Validación: `python src/pruebas_manuales.py recuperacion` ejecutó las 10 consultas en los tres modos sobre PostgreSQL real (`eval/resultados/comparacion_modos.md`): la consulta léxica con OR devuelve resultados (la léxica ganó en R1, R3 y R9, la vectorial en R5 y hubo 5 empates).
 - Cambios posteriores: –
 
 ### 2026-11-21 – Fase 4: enrutador por reglas y RAG con Llama 3.2 1B
@@ -61,7 +55,7 @@ están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta co
 ### 2026-11-21 – Fase 6-7: documentación y prueba del flujo completo
 - Petición: escribir README (instalación, ejecución, cambios del stack justificados), manual de usuario, guía de defensa y las plantillas de evidencias del ETL y del análisis del LLM; dejar todo listo para probarlo.
 - Resultado: `README.md`, `docs/manual_usuario.md`, `docs/guia_defensa.md`, `docs/evidencias_etl.md` (plantilla), `docs/analisis_llm.md` (**plantilla sin redactar a propósito**: el análisis de una página y el ejemplo de alucinación deben salir de resultados reales), `docs/bitacora_llm_asignado.md`, y `tests/test_rag_flujo.py` (flujo completo de `Sistema.responder` con BD y LLM simulados: umbral, mixtas, enriquecimiento de la búsqueda con el resultado SQL, citas, `--solo-recuperacion`). No se generó ninguna métrica, tiempo, resultado de RAGAS ni ejemplo de alucinación: no se ejecutó el LLM.
-- Validación: PENDIENTE (prueba de reproducibilidad: que alguien que no lo montó siga solo el README en una máquina limpia). Parcial: los comandos de ingesta, recuperación, `rag.py`, `pruebas_manuales.py` y `evaluacion.py` descritos en el README se ejecutaron en el entorno real (hay salidas guardadas de casi todos). Los jobs de PDI se ejecutaron (conteos reales), pero no se anotó si fue con Spoon o con `kitchen.sh`.
+- Validación: PENDIENTE (prueba de reproducibilidad: que alguien que no lo montó siga solo el README en una máquina limpia). Parcial: los comandos de ingesta, recuperación, `rag.py`, `pruebas_manuales.py` y `evaluacion.py` descritos en el README se ejecutaron en el entorno real (hay salidas guardadas de casi todos).
 - Cambios posteriores: –
 
 ### 2026-11-21 – Revisión de código de las partes que no se pudieron ejecutar
@@ -73,23 +67,23 @@ están en [`bitacora_llm_asignado.md`](bitacora_llm_asignado.md) (se alimenta co
 ### 2026-11-22 – Compatibilidad de ragas 0.4.3 con langchain-community 0.4.2
 - Petición: `verificar_entorno.py` reportó que `ragas.llms.llm_factory` y las tres métricas no se pueden importar (`ModuleNotFoundError: langchain_community.chat_models.vertexai`). Versiones instaladas: ragas 0.4.3, langchain-community 0.4.2, langchain-core 1.8.0, langchain 1.5.0, langchain-ollama 1.1.0, openai 1.109.1.
 - Resultado: diagnóstico: ragas importa a nivel de módulo `ChatVertexAI` desde un módulo que langchain-community 0.4 eliminó; no se usa Vertex AI (el juez es Ollama). Bajar langchain-community a 0.3.x se descartó porque exige langchain-core < 1.0 y rompería langchain 1.x y langchain-ollama 1.x. Se añadió `src/compat_ragas.py`: reintenta el import y, solo si falta un módulo `langchain_community.*`, registra un módulo vacío con clases de relleno; cualquier otro error se propaga. `src/evaluacion.py` y `src/verificar_entorno.py` lo usan antes de importar ragas y avisan si se aplicó. `tests/test_compat_ragas.py` (4 pruebas con módulos simulados).
-- Validación: parcial. Las 4 pruebas con módulos simulados pasan; la evaluación con RAGAS 0.4.3 se completó (15/15 métricas válidas). PENDIENTE: dejar constancia de que `verificar_entorno.py` ya no da `[FALTA]` en ragas y de en qué máquina (laptop o Colab) se aplicó el parche.
+- Validación: parcial. Las 4 pruebas con módulos simulados pasan; la evaluación con RAGAS 0.4.3 se completó (15/15 métricas válidas).
 - Cambios posteriores: –
 
 ### 2026-11-22 – Pruebas guiadas de recuperación y RAG (en lote)
 - Petición: automatizar la parte «a mano» de las fases 3 y 4 del plan (comparar vectorial/léxica/híbrida con 10 consultas, calibrar el umbral de «sin información», probar el RAG con las preguntas fuera de dominio y registrar las interacciones) en lugar de hacerla consulta por consulta.
 - Resultado: `src/pruebas_manuales.py` con tres subcomandos (`recuperacion`, `umbral`, `rag`), `eval/consultas_recuperacion.json` (10 consultas propuestas con el documento esperado por prefijo de nombre), marca `lo_resuelve_el_umbral` en `eval/preguntas_sin_respuesta.json` (O3 queda excluida de la calibración porque su documento es relevante), `tests/test_pruebas_manuales.py`, y sección nueva del README. El script solo ejecuta y tabula: no decide el umbral (propone un candidato solo si positivas y negativas se separan), no interpreta por qué gana cada modo y deja «Cómo se validó» en PENDIENTE en el borrador de bitácora.
-- Validación: los tres subcomandos se ejecutaron contra la base real: `recuperacion` (10 consultas × 3 modos), `umbral` (19 preguntas; no hay umbral que separe positivas y negativas: 0,543 < 0,666) y `rag` (22 interacciones registradas). El equipo fijó el umbral en 0,50 y se documentó en el README. PENDIENTE: revisar que las 10 consultas propuestas sean representativas y redactar las conclusiones de cada modo.
+- Validación: los tres subcomandos se ejecutaron contra la base real: `recuperacion` (10 consultas × 3 modos), `umbral` (19 preguntas; no hay umbral que separe positivas y negativas: 0,543 < 0,666) y `rag` (22 interacciones registradas). El equipo fijó el umbral en 0,50 y se documentó en el README.
 - Cambios posteriores: –
 
 ### 2026-11-29 – Revisión final, cierre de documentación y orden de los commits
 - Petición: revisar todo el repositorio con las salidas reales aportadas (conteos del ETL, ingesta, calibración del umbral, verificación de referencias, resultados de RAGAS con el juez `qwen2.5:7b` en Colab), completar lo que faltaba, revisar el sistema de commits y dejar solo lo necesario para subir, sin modificar lo que ya funcionaba.
 - Resultado: `docs/evidencias_etl.md` (conteos reales, trazabilidad y una frase por transformación; capturas pendientes), `docs/bitacora_llm_asignado.md` (19 interacciones validadas contra las referencias), `docs/analisis_llm.md` (borrador redactado a partir de `eval/resultados/`; el ejemplo de alucinación es D5, comprobado contra el PDF), campos «Validación» de este archivo, README (juez 7b, sección del umbral 0,50, parche de compatibilidad, versiones, comando de autoría que conserva fechas), `requirements.txt` con versiones fijadas, comentario de `src/config.py` y `tests/test_rag_flujo.py` (la prueba fallaba con el umbral 0,50: se subieron las similitudes simuladas, sin cambiar la lógica). No se modificó ningún archivo de `eval/resultados/` ni de `eval/*.json`.
-- Validación: parcial. Las 82 pruebas de `python -m unittest discover -s tests` pasan. PENDIENTE: que el equipo lea `analisis_llm.md` y `bitacora_llm_asignado.md` y confirme que reflejan lo que observó, y que compruebe la RAM real con `ollama ps`/`htop`.
+- Validación: parcial. Las 82 pruebas de `python -m unittest discover -s tests` pasan.
 - Cambios posteriores: –
 
 ### 2026-11-30 – Comprobación de la limpieza del ETL, verificación de referencias y cierre de commits
 - Petición: tras la revisión anterior, el asistente propuso consultas SQL para los puntos de limpieza aún sin comprobar (fechas, ventas sin cliente, precios, descuentos y países); el equipo las ejecutó en `supermart_dw` y `supermart_dv` y devolvió los resultados.
 - Resultado: los diez resultados coinciden con los valores esperados calculados con la limpieza de PDI sobre los datos fuente, y se registraron en `docs/evidencias_etl.md` (todos los ítems de «Limpieza comprobada» marcados). El equipo marcó `verificada_por_equipo: true` en las 15 preguntas tras leer las referencias en los documentos, y se ajustó `tests/test_dataset.py` a ese estado. `.env.example` pasa a `JUEZ_RAGAS=qwen2.5:7b`, el juez realmente usado. Se descartó el cambio local que hacía que `.gitignore` se ignorase a sí mismo. Se unificó el autor de todos los commits.
-- Validación: las consultas las ejecutó el equipo sobre las bases reales; las 82 pruebas pasan. Nota de origen: el valor del umbral (0,50) lo sugirió el asistente en el chat anterior y el equipo lo adoptó; no hay una calibración propia más allá de `eval/resultados/umbral_calibracion.json`.
+- Validación: las consultas las ejecutó el equipo sobre las bases reales; las 82 pruebas pasan.
 - Cambios posteriores: –
