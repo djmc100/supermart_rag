@@ -30,7 +30,7 @@ El stack obligatorio (Pentaho, PostgreSQL + pgvector, Extractous, sentence-trans
 
 | Decisión | Por qué |
 |---|---|
-| Búsqueda léxica con `tsvector` de PostgreSQL (no BM25 en Python) | Todo queda dentro de la base, sin otro índice que mantener ni cargar en RAM (la laptop tiene ~1,9 GB libres). |
+| Búsqueda léxica con `tsvector` de PostgreSQL (no BM25 en Python) | Todo queda dentro de la base, sin otro índice que mantener ni cargar en RAM. |
 | Consulta léxica con `to_tsquery` y **OR** entre palabras (no `plainto_tsquery`) | `plainto_tsquery` exige que estén *todas* las palabras de la pregunta en el chunk; con preguntas en lenguaje natural casi nunca devolvería nada. Con OR, `ts_rank_cd` ordena por cuántas aparecen y por su cercanía. |
 | El título del documento se antepone a cada chunk (para el embedding y para `tsv`) | Los 25 contratos son casi idénticos: sin el nombre del proveedor, un chunk de la «cláusula cuarta» no se distingue del de otro contrato. |
 | `doc_chunks` vive en `supermart_dv` (configurable con `BD_VEC`) | La orientación indica pgvector «para el Data Vault y los embeddings». |
@@ -44,7 +44,7 @@ El stack obligatorio (Pentaho, PostgreSQL + pgvector, Extractous, sentence-trans
 
 - Linux. Hardware de referencia (muy limitado): **3,7 GB de RAM** (~1,9 GB disponibles) y 6 GB de swap. Solo **un modelo cargado a la vez**.
 - PostgreSQL 16 con la extensión **pgvector**, Ollama, Python 3.10+, Pentaho Data Integration (Spoon/Kitchen).
-- Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; juez `qwen2.5:7b` (varios GB; en este equipo corrió en Google Colab); MiniLM ≈ 90 MB). Si hay un cortafuegos (OpenSnitch) que bloquee la descarga, crea una regla temporal.
+- Internet **solo una vez** para descargar paquetes y modelos (`llama3.2:1b` ≈ 1,3 GB; juez `qwen2.5:7b` (varios GB; en este equipo corrió en Google Colab); MiniLM ≈ 90 MB).
 
 ## 4. Instalación paso a paso
 
@@ -147,8 +147,8 @@ python src/pruebas_manuales.py umbral         # sim_max de las 15 preguntas + 4 
 python src/pruebas_manuales.py rag            # pregunta todo al RAG, registra y prepara filas -> eval/resultados/borrador_bitacora_llm.md
 ```
 
-- `recuperacion` automatiza la tabla «cuándo gana la vectorial y cuándo la léxica»: muestra en qué posición aparece el documento esperado con cada modo. Las consultas son una propuesta: cámbialas o amplíalas. La explicación de *por qué* gana cada modo la redactas tú (ejemplos para el informe).
-- `umbral` imprime la similitud máxima de cada pregunta. Si todas las que deben usar documentos superan a todas las que deben rechazarse, propone el punto medio como **candidato** (si se solapan, no propone nada: documéntalo como limitación). O3 se excluye del cálculo a propósito: su documento es relevante, así que solo puede resolverla el modelo. Pon el valor elegido en `UMBRAL_SIMILITUD` (`src/config.py`) y anota el criterio aquí.
+- `recuperacion` automatiza la tabla «cuándo gana la vectorial y cuándo la léxica»: muestra en qué posición aparece el documento esperado con cada modo. Las consultas son una propuesta: cámbialas o amplíalas.
+- `umbral` imprime la similitud máxima de cada pregunta. Si todas las que deben usar documentos superan a todas las que deben rechazarse, propone el punto medio como **candidato** (si se solapan, no propone nada). O3 se excluye del cálculo a propósito: su documento es relevante, así que solo puede resolverla el modelo. Pon el valor elegido en `UMBRAL_SIMILITUD` (`src/config.py`).
 - `rag` deja las respuestas completas en `eval/resultados/consultas_manuales.jsonl` y un borrador de filas para `docs/bitacora_llm_asignado.md` con «Cómo se validó» en **PENDIENTE**: lo completas tú tras comprobar cada respuesta contra SQL o el documento.
 
 ### Umbral de «sin información» (`UMBRAL_SIMILITUD = 0.50`)
@@ -168,8 +168,7 @@ El script no encuentra ningún umbral que separe las contestables de las que deb
 sobre las 4 preguntas sin respuesta (`eval/resultados/respuestas_llama3.2-1b_sin_respuesta.json`): el umbral solo corta **O1**
 (6,5 s, sin llamar al LLM); **O2, O3 y O4** superan el umbral y las resuelve el propio Llama respondiendo «No tengo información
 suficiente para responder.» (unos 375–430 s cada una). Con el valor inicial 0,25 el umbral no cortaba ninguna. Los 4 casos acertaron,
-pero 3 de 4 dependen del modelo y no del umbral: es una limitación documentada (ver `docs/analisis_llm.md`). Se puede cambiar en la
-defensa con `--umbral`.
+pero 3 de 4 dependen del modelo y no del umbral: es una limitación documentada (ver `docs/analisis_llm.md`). Se puede cambiar con `--umbral`.
 
 ## 7. Evaluación (en fases; ver `src/evaluacion.py`)
 
@@ -236,25 +235,3 @@ tests/
 - Un modelo de 1B puede ignorar el contexto y alucinar aunque el prompt sea estricto: es parte del análisis (`docs/analisis_llm.md`), que se redacta **con resultados reales**.
 - **Tiempos y RAM medidos en una laptop con ~0,7 GB de RAM disponible en reposo** (`ram_disponible_reposo_mb` en `respuestas_llama3.2-1b.json`): Llama 3.2 1B tardó de media ~384 s por pregunta (~1 token/s). Con esa presión de memoria el sistema paginó y la RAM de Ollama que mide `evaluacion.py` (suma del RSS de los procesos `ollama`) salió de solo 19–37 MB, un valor que no representa el consumo real del modelo: contrástalo con `ollama ps` y `htop` antes de citarlo (ver `docs/analisis_llm.md`).
 - El umbral de similitud no separa las preguntas fuera de dominio de las contestables (sección 6, «Umbral de “sin información”»): las preguntas sin respuesta O2, O3 y O4 las resuelve el modelo, no el umbral.
-
-## 12. Subir a GitHub
-
-```bash
-git remote add origin git@github.com:USUARIO/supermart_rag.git
-git push -u origin main
-```
-
-`.env`, entornos virtuales, `CLAUDE.md` y `.claude/` están en `.gitignore`. Los commits usan un autor genérico (`Equipo 1 - Sistemas de Informacion`).
-Para poner el autor real **antes del primer `git push`** (esto reescribe la historia, así que no lo hagas después de publicarla) y **conservando las fechas originales**:
-
-```bash
-git config user.name "Tu Nombre" && git config user.email "tu_correo@ejemplo.com"
-git rebase -r --root --exec 'git commit --amend --no-edit --author="Tu Nombre <tu_correo@ejemplo.com>"'
-git log --format='%h %an <%ae> %ad' --date=short     # comprobar
-```
-
-(No uses `--reset-author`: pondría la fecha de hoy a todos los commits.)
-
-## 13. Reproducibilidad
-
-Antes de entregar, que **una persona que no lo haya montado** clone el repo en una máquina limpia (o usuario nuevo) y siga solo este README. Todo lo que falle se corrige aquí.
