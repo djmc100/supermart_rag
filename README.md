@@ -207,8 +207,6 @@ python src/evaluacion.py resumen --respuestas eval/resultados/respuestas_llama3.
 | `top_k` / `ef_search` / umbral | `--top-k 3`, `--ef-search 100`, `--umbral 0.3` |
 | Modelo de embeddings (experimento extra) | `python src/ingesta.py --modelo sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` y `MODELO_EMBEDDINGS=...` en `.env` (también 384 dim.) |
 
-Ver `docs/guia_defensa.md`.
-
 ## 9. Pruebas automáticas
 
 ```bash
